@@ -55,39 +55,60 @@
     }
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(1.5deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
     }
     @keyframes butterflyFlutter {
-      0%, 100% { transform: translate(0, 0) scale(1) rotate(-6deg); opacity: 0.55; }
-      33% { transform: translate(12px, -16px) scale(1.06) rotate(4deg); opacity: 0.9; }
-      66% { transform: translate(-8px, -26px) scale(0.96) rotate(-10deg); opacity: 0.7; }
+      0%, 100% { transform: translate(0, 0) scale(1) rotate(-8deg); opacity: 0.75; }
+      25% { transform: translate(18px, -22px) scale(1.12) rotate(6deg); opacity: 1; }
+      50% { transform: translate(6px, -38px) scale(0.95) rotate(-4deg); opacity: 0.85; }
+      75% { transform: translate(-14px, -18px) scale(1.08) rotate(8deg); opacity: 0.95; }
+    }
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleX(1); }
+      50% { transform: scaleX(0.55); }
     }
     @keyframes twinkleStar {
-      0%, 100% { opacity: 0.2; transform: scale(0.85); }
-      50% { opacity: 0.95; transform: scale(1.2); }
+      0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.35) rotate(20deg); }
     }
     @keyframes cardDealIn {
-      0% { opacity: 0; transform: translateY(22px) scale(0.92) rotateY(90deg); }
+      0% { opacity: 0; transform: translateY(28px) scale(0.9) rotateY(90deg); }
       100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+    @keyframes shuffleWiggle {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-10px) rotate(-4deg); }
+      50% { transform: translateX(10px) rotate(4deg); }
+      75% { transform: translateX(-6px) rotate(-2deg); }
     }
     @keyframes shimmerSweep {
       0% { transform: translateX(-120%); }
       100% { transform: translateX(220%); }
     }
     .animate-float-slow {
-      animation: floatSlow 5s ease-in-out infinite;
+      animation: floatSlow 4.2s ease-in-out infinite;
     }
     .animate-butterfly-1 {
-      animation: butterflyFlutter 7s ease-in-out infinite;
+      animation: butterflyFlutter 6.5s ease-in-out infinite;
     }
     .animate-butterfly-2 {
-      animation: butterflyFlutter 9s ease-in-out 1.8s infinite;
+      animation: butterflyFlutter 8s ease-in-out 1.5s infinite;
+    }
+    .animate-butterfly-3 {
+      animation: butterflyFlutter 7.2s ease-in-out 3s infinite;
+    }
+    .animate-wing {
+      transform-origin: center;
+      animation: wingFlap 0.45s ease-in-out infinite;
     }
     .animate-twinkle {
-      animation: twinkleStar 3.4s ease-in-out infinite;
+      animation: twinkleStar 2.6s ease-in-out infinite;
     }
     .animate-card-deal {
       animation: cardDealIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .animate-shuffle {
+      animation: shuffleWiggle 0.45s ease-in-out;
     }
     .btn-shimmer {
       position: relative;
@@ -835,6 +856,7 @@
       const [shuffledDeck, setShuffledDeck] = useState(() => [...FULL_TAROT_DECK]);
       const [pickedIndices, setPickedIndices] = useState([]);
       const [revealedCards, setRevealedCards] = useState([]);
+      const [isShufflingAnim, setIsShufflingAnim] = useState(false);
 
       // Library state
       const [libraryFilter, setLibraryFilter] = useState('ALL');
@@ -911,6 +933,7 @@
       );
 
       const shuffleCards = (spreadOverride = selectedSpreadId) => {
+        setIsShufflingAnim(true);
         const copy = [...FULL_TAROT_DECK];
         for (let i = copy.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
@@ -920,6 +943,7 @@
         setPickedIndices([]);
         setRevealedCards([]);
         if (spreadOverride !== selectedSpreadId) setSelectedSpreadId(spreadOverride);
+        setTimeout(() => setIsShufflingAnim(false), 480);
       };
 
       const handlePickDeckCard = (idx) => {
@@ -1249,10 +1273,23 @@
               }}
             />
             {/* Decorative Floating Stars */}
-            <span className="absolute top-28 left-[10%] text-[#D8A3A6] text-sm animate-twinkle">✦</span>
-            <span className="absolute top-44 right-[14%] text-[#A87654] text-base animate-twinkle" style={{ animationDelay: '1.1s' }}>✧</span>
-            <span className="absolute top-[62%] left-[8%] text-[#E6B89C] text-xs animate-twinkle" style={{ animationDelay: '2.2s' }}>✦</span>
-            <span className="absolute bottom-36 right-[12%] text-[#D8A3A6] text-sm animate-twinkle" style={{ animationDelay: '0.7s' }}>✦</span>
+            <span className="absolute top-28 left-[10%] text-[#D8A3A6] text-lg animate-twinkle">✦</span>
+            <span className="absolute top-44 right-[14%] text-[#A87654] text-xl animate-twinkle" style={{ animationDelay: '0.9s' }}>✧</span>
+            <span className="absolute top-[62%] left-[8%] text-[#E6B89C] text-base animate-twinkle" style={{ animationDelay: '1.8s' }}>✦</span>
+            <span className="absolute bottom-36 right-[12%] text-[#D8A3A6] text-lg animate-twinkle" style={{ animationDelay: '0.5s' }}>✦</span>
+            {/* Floating Wing-Flapping Butterflies Across Screen */}
+            <svg viewBox="0 0 40 40" className="w-8 h-8 absolute top-32 left-[18%] text-[#D8A3A6] animate-butterfly-1">
+              <g className="animate-wing" fill="currentColor">
+                <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+              </g>
+            </svg>
+            <svg viewBox="0 0 40 40" className="w-7 h-7 absolute top-[52%] right-[16%] text-[#A87654] animate-butterfly-3">
+              <g className="animate-wing" fill="currentColor">
+                <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+              </g>
+            </svg>
           </div>
 
           {toastMsg && (
@@ -1437,13 +1474,17 @@
 
                   <div className={`lg:col-span-5 rounded-[32px] p-7 sm:p-8 border text-center relative overflow-hidden ${cardClass}`}>
                     {/* Animated Accent Butterflies */}
-                    <svg viewBox="0 0 40 40" className="w-6 h-6 absolute top-5 right-7 text-[#D8A3A6] animate-butterfly-1 pointer-events-none" fill="currentColor">
-                      <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
-                      <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                    <svg viewBox="0 0 40 40" className="w-8 h-8 absolute top-5 right-7 text-[#D8A3A6] animate-butterfly-1 pointer-events-none">
+                      <g className="animate-wing" fill="currentColor">
+                        <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                        <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                      </g>
                     </svg>
-                    <svg viewBox="0 0 40 40" className="w-5 h-5 absolute bottom-28 left-6 text-[#A87654] animate-butterfly-2 pointer-events-none" fill="currentColor">
-                      <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
-                      <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                    <svg viewBox="0 0 40 40" className="w-7 h-7 absolute bottom-32 left-6 text-[#A87654] animate-butterfly-2 pointer-events-none">
+                      <g className="animate-wing" fill="currentColor">
+                        <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                        <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                      </g>
                     </svg>
 
                     <div className="animate-float-slow">
@@ -1727,7 +1768,7 @@
               </div>
 
               {revealedCards.length === 0 ? (
-                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5 sm:gap-3">
+                <div className={`grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5 sm:gap-3 ${isShufflingAnim ? 'animate-shuffle' : ''}`}>
                   {shuffledDeck.slice(0, 22).map((c, idx) => (
                     <button
                       key={c.id}
