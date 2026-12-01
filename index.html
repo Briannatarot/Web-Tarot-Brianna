@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TAROT BRIANNA — Listen to Your Intuition, Discover Your Answers</title>
   <!-- Browser Tab & Address Bar Avatar (Favicon) -->
+  <link rel="icon" type="image/png" href="./logo.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23F6F0E8'/%3E%3Cg transform='translate(50,52)'%3E%3Cpath d='M0 0 C-12 -18, -32 -20, -29 -2 C-27 8, -12 10, 0 5 C-14 10, -24 22, -14 29 C-7 34, -2 19, 0 7 Z' fill='%23D6A3A6'/%3E%3Cpath d='M0 0 C12 -18, 32 -20, 29 -2 C27 8, 12 10, 0 5 C14 10, 24 22, 14 29 C7 34, 2 19, 0 7 Z' fill='%23A37250'/%3E%3C/g%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="./avt.jpg" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <meta name="description" content="Brianna Tarot: Trải bài Tarot Rider–Waite–Smith tự động miễn phí, thư viện 78 lá bài, đặt lịch Reader 1:1, thanh toán VietQR Vietcombank & quản lý đơn hàng." />
   <link rel="canonical" href="https://briannatarot.github.io/Web-Tarot-Brianna/" />
   <meta property="og:type" content="website" />
@@ -14,6 +15,15 @@
   <meta property="og:url" content="https://briannatarot.github.io/Web-Tarot-Brianna/" />
   <meta property="og:title" content="TAROT BRIANNA — Listen to Your Intuition, Discover Your Answers" />
   <meta property="og:description" content="Reader 5 năm kinh nghiệm (Since 2021). Trải bài Tarot 78 lá Rider–Waite–Smith miễn phí & đặt lịch tư vấn 1:1 tận tâm." />
+  <meta property="og:image" content="https://briannatarot.github.io/Web-Tarot-Brianna/logo.png" />
+  <meta property="og:image:secure_url" content="https://briannatarot.github.io/Web-Tarot-Brianna/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1200" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TAROT BRIANNA — Listen to Your Intuition, Discover Your Answers" />
+  <meta name="twitter:description" content="Reader 5 năm kinh nghiệm (Since 2021). Trải bài Tarot 78 lá Rider–Waite–Smith miễn phí & đặt lịch tư vấn 1:1 tận tâm." />
+  <meta name="twitter:image" content="https://briannatarot.github.io/Web-Tarot-Brianna/logo.png" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -127,7 +137,6 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
       animation: shimmerSweep 3.2s infinite;
     }
-    /* Custom sleek scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(168, 118, 84, 0.35); border-radius: 9999px; }
@@ -139,7 +148,6 @@
   <script type="text/babel">
     const { useState, useEffect, useMemo } = React;
 
-    // Lightweight inline SVG icon helper so standalone HTML has zero broken icon imports
     const Icon = ({ name, className = 'w-4 h-4' }) => {
       const icons = {
         sparkles: (
@@ -205,9 +213,10 @@
     };
 
     // ========================================================================
-    // 1. BUTTERFLY MOSAIC BRAND AVATAR (MATCHING UPLOADED LOGO)
+    // 1. BUTTERFLY MOSAIC BRAND AVATAR (USES /logo.png IF PRESENT, FALLBACK SVG)
     // ========================================================================
     const BriannaButterflyAvatar = React.memo(({ size = 64, showScript = false, darkBg = false }) => {
+      const [logoImgOk, setLogoImgOk] = useState(true);
       const butterflies = [
         { x: 24, y: 28, s: 0.72, r: -28, c: '#A37250' },
         { x: 35, y: 24, s: 0.62, r: -15, c: '#C6A79E' },
@@ -241,6 +250,32 @@
         { x: 82, y: 79, s: 0.42, r: 24, c: '#D6A3A6' },
         { x: 89, y: 73, s: 0.30, r: 30, c: '#B88D78' }
       ];
+
+      if (logoImgOk && !showScript) {
+        return (
+          <img
+            src="./logo.png"
+            alt="Brianna Tarot Logo"
+            width={size}
+            height={size}
+            onError={() => setLogoImgOk(false)}
+            style={{ width: size, height: size }}
+            className="rounded-full object-cover select-none border border-[#A87654]/20"
+          />
+        );
+      }
+
+      if (logoImgOk && showScript) {
+        return (
+          <img
+            src="./logo.png"
+            alt="Brianna Tarot Brand Logo"
+            onError={() => setLogoImgOk(false)}
+            style={{ width: size, height: size }}
+            className="rounded-2xl object-cover select-none mx-auto shadow-sm border border-[#A87654]/15"
+          />
+        );
+      }
 
       return (
         <div className="inline-flex flex-col items-center select-none">
@@ -576,7 +611,6 @@
       REFUNDED: { vi: 'Đã hoàn tiền', en: 'REFUNDED', color: 'bg-orange-500/15 text-orange-700 border-orange-500/30' }
     };
 
-    // Build complete 78 Rider-Waite-Smith deck
     const MAJOR_NAMES = [
       ['0', 'ar00', 'RWS_Tarot_00_Fool.jpg', 'The Fool', 'Chàng Khờ'],
       ['I', 'ar01', 'RWS_Tarot_01_Magician.jpg', 'The Magician', 'Nhà Ảo Thuật'],
@@ -853,7 +887,6 @@
         }
       ]);
 
-      // Automated reading state
       const [selectedSpreadId, setSelectedSpreadId] = useState('three');
       const [readingIntention, setReadingIntention] = useState('');
       const [shuffledDeck, setShuffledDeck] = useState(() => [...FULL_TAROT_DECK]);
@@ -861,12 +894,10 @@
       const [revealedCards, setRevealedCards] = useState([]);
       const [isShufflingAnim, setIsShufflingAnim] = useState(false);
 
-      // Library state
       const [libraryFilter, setLibraryFilter] = useState('ALL');
       const [librarySearch, setLibrarySearch] = useState('');
       const [selectedCardModal, setSelectedCardModal] = useState(null);
 
-      // Booking & Payment state
       const [selectedServiceId, setSelectedServiceId] = useState('sp-love');
       const selectedService = useMemo(
         () => services.find((s) => s.id === selectedServiceId) || services[0],
@@ -890,7 +921,6 @@
       const [receiptPreview, setReceiptPreview] = useState(null);
       const [receiptFileName, setReceiptFileName] = useState('');
       const [qrImgSrc, setQrImgSrc] = useState('./stk.jpg');
-      const [flippedLibraryCards, setFlippedLibraryCards] = useState({});
       const [receiptModalOrder, setReceiptModalOrder] = useState(null);
       const [deliverModalOrder, setDeliverModalOrder] = useState(null);
       const [deliverCardIds, setDeliverCardIds] = useState([2, 17, 6]);
@@ -898,7 +928,6 @@
       const [deliverTextEn, setDeliverTextEn] = useState('');
       const [legalModal, setLegalModal] = useState(null);
 
-      // Admin & Dashboard state (Owner-Only Lock)
       const [dashboardMode, setDashboardMode] = useState('customer');
       const [isAdminUnlocked, setIsAdminUnlocked] = useState(() => {
         try {
@@ -1257,7 +1286,6 @@
 
       return (
         <div className={`min-h-screen transition-colors duration-300 relative overflow-x-hidden ${surfaceClass}`}>
-          {/* Ambient Celestial Glows & Animated Floating Butterflies / Stars */}
           <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
             <div
               className="absolute -top-36 -right-24 w-[520px] h-[520px] rounded-full opacity-35 blur-3xl"
@@ -1275,12 +1303,10 @@
                   : 'radial-gradient(circle, #E7D5C0 0%, transparent 70%)'
               }}
             />
-            {/* Decorative Floating Stars */}
             <span className="absolute top-28 left-[10%] text-[#D8A3A6] text-lg animate-twinkle">✦</span>
             <span className="absolute top-44 right-[14%] text-[#A87654] text-xl animate-twinkle" style={{ animationDelay: '0.9s' }}>✧</span>
             <span className="absolute top-[62%] left-[8%] text-[#E6B89C] text-base animate-twinkle" style={{ animationDelay: '1.8s' }}>✦</span>
             <span className="absolute bottom-36 right-[12%] text-[#D8A3A6] text-lg animate-twinkle" style={{ animationDelay: '0.5s' }}>✦</span>
-            {/* Floating Wing-Flapping Butterflies Across Screen */}
             <svg viewBox="0 0 40 40" className="w-8 h-8 absolute top-32 left-[18%] text-[#D8A3A6] animate-butterfly-1">
               <g className="animate-wing" fill="currentColor">
                 <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
@@ -1476,7 +1502,6 @@
                   </div>
 
                   <div className={`lg:col-span-5 rounded-[32px] p-7 sm:p-8 border text-center relative overflow-hidden ${cardClass}`}>
-                    {/* Animated Accent Butterflies */}
                     <svg viewBox="0 0 40 40" className="w-8 h-8 absolute top-5 right-7 text-[#D8A3A6] animate-butterfly-1 pointer-events-none">
                       <g className="animate-wing" fill="currentColor">
                         <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
@@ -1491,9 +1516,9 @@
                     </svg>
 
                     <div className="animate-float-slow">
-                      <BriannaButterflyAvatar size={132} showScript={true} darkBg={isDark} />
+                      <BriannaButterflyAvatar size={136} showScript={true} darkBg={isDark} />
                     </div>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654] mt-1">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654] mt-3">
                       Est. 2021 • 5+ Years Tarot Reader
                     </p>
                     <p className={`text-xs italic mt-1 ${mutedClass}`}>
@@ -1515,7 +1540,6 @@
                 </div>
               </section>
 
-              {/* Hybrid Contrast Band: Dual Experience + 5-Step Process */}
               <section className={`py-16 border-y ${toneMode === 'light' ? 'bg-[#EFE6DC] border-[#A87654]/15 text-[#2B211C]' : 'bg-[#17131E] border-[#D8A3A6]/15 text-[#F6F0E8]'}`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1554,7 +1578,6 @@
                     </div>
                   </div>
 
-                  {/* 5-Step Process */}
                   <div>
                     <div className="text-center mb-8">
                       <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D8A3A6]">
@@ -1582,7 +1605,6 @@
                 </div>
               </section>
 
-              {/* Featured Packages + Client Reviews */}
               <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-16">
                 <div>
                   <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -1620,7 +1642,6 @@
                   </div>
                 </div>
 
-                {/* Reviews */}
                 <div>
                   <div className="text-center mb-8">
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">
