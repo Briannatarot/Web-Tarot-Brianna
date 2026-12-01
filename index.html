@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TAROT BRIANNA — Listen to Your Intuition, Discover Your Answers</title>
   <meta name="description" content="Brianna Tarot: Trải bài Tarot Rider–Waite–Smith tự động miễn phí, thư viện 78 lá bài, đặt lịch Reader 1:1, thanh toán VietQR Vietcombank & quản lý đơn hàng." />
-  <link rel="canonical" href="https://brianna2999.github.io/Web-Tarot-Brianna/" />
-  <meta property="og:url" content="https://brianna2999.github.io/Web-Tarot-Brianna/" />
+  <link rel="canonical" href="https://briannatarot.github.io/Web-Tarot-Brianna/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TAROT BRIANNA" />
+  <meta property="og:url" content="https://briannatarot.github.io/Web-Tarot-Brianna/" />
   <meta property="og:title" content="TAROT BRIANNA — Listen to Your Intuition, Discover Your Answers" />
+  <meta property="og:description" content="Reader 5 năm kinh nghiệm (Since 2021). Trải bài Tarot 78 lá Rider–Waite–Smith miễn phí & đặt lịch tư vấn 1:1 tận tâm." />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,11 +36,77 @@
     }
     .font-display {
       font-family: 'Playfair Display', Georgia, serif;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
     .font-script {
       font-family: 'Caveat', cursive;
     }
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes butterflyFlutter {
+      0%, 100% { transform: translate(0, 0) scale(1) rotate(-6deg); opacity: 0.55; }
+      33% { transform: translate(12px, -16px) scale(1.06) rotate(4deg); opacity: 0.9; }
+      66% { transform: translate(-8px, -26px) scale(0.96) rotate(-10deg); opacity: 0.7; }
+    }
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.2; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.2); }
+    }
+    @keyframes cardDealIn {
+      0% { opacity: 0; transform: translateY(22px) scale(0.92) rotateY(90deg); }
+      100% { opacity: 1; transform: translateY(0) scale(1) rotateY(0deg); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%); }
+      100% { transform: translateX(220%); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .animate-butterfly-1 {
+      animation: butterflyFlutter 7s ease-in-out infinite;
+    }
+    .animate-butterfly-2 {
+      animation: butterflyFlutter 9s ease-in-out 1.8s infinite;
+    }
+    .animate-twinkle {
+      animation: twinkleStar 3.4s ease-in-out infinite;
+    }
+    .animate-card-deal {
+      animation: cardDealIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+    /* Custom sleek scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 118, 84, 0.35); border-radius: 9999px; }
   </style>
 </head>
 <body>
@@ -713,16 +782,8 @@
     };
     const HOTLINE = '0375828109';
     const HOTLINE_DISPLAY = '0375 828 109';
-    const DOMAIN_MAIN = 'brianna2999.github.io/Web-Tarot-Brianna';
-    const DOMAIN_ALT = 'briannatarot.vn';
-    const BIO_LINKS = [
-      { labelVi: 'Trang chủ Brianna Tarot', labelEn: 'Brianna Tarot Home', path: 'home', hash: '' },
-      { labelVi: 'Trải bài tự động 78 lá (Free)', labelEn: 'Free 78-Card Spread', path: 'reading', hash: '#xem-tarot' },
-      { labelVi: 'Đặt lịch xem Tarot 1:1', labelEn: 'Book 1:1 Reading', path: 'book', hash: '#dat-lich' },
-      { labelVi: 'Bảng giá dịch vụ (VND)', labelEn: 'Price List (VND)', path: 'pricing', hash: '#bang-gia' },
-      { labelVi: 'Tra cứu đơn & Lịch sử', labelEn: 'Orders & History', path: 'dashboard', hash: '#don-hang' },
-      { labelVi: 'Đăng nhập Admin', labelEn: 'Admin Login', path: 'dashboard', hash: '#admin', isAdmin: true }
-    ];
+    const DOMAIN_MAIN = 'briannatarot.github.io/Web-Tarot-Brianna';
+    const OWNER_DEFAULT_HASH = '1041587067#BRIANNA2999';
 
     function getVietQRUrl(order) {
       return `https://img.vietqr.io/image/970436-1041587067-compact2.png?amount=${order.amount}&addInfo=${encodeURIComponent(
@@ -792,23 +853,45 @@
         email: '',
         phone: '',
         contactMethod: 'Zalo',
+        category: 'Love & Relationship',
         questions: [''],
         preferredTime: '',
+        additionalInfo: '',
         person2Name: '',
+        person2Dob: '',
         person2Status: 'Talking stage'
       });
       const [activePaymentOrderId, setActivePaymentOrderId] = useState(null);
       const [receiptPreview, setReceiptPreview] = useState(null);
       const [receiptFileName, setReceiptFileName] = useState('');
       const [qrImgSrc, setQrImgSrc] = useState('./stk.jpg');
+      const [flippedLibraryCards, setFlippedLibraryCards] = useState({});
+      const [receiptModalOrder, setReceiptModalOrder] = useState(null);
+      const [deliverModalOrder, setDeliverModalOrder] = useState(null);
+      const [deliverCardIds, setDeliverCardIds] = useState([2, 17, 6]);
+      const [deliverTextVi, setDeliverTextVi] = useState('');
+      const [deliverTextEn, setDeliverTextEn] = useState('');
+      const [legalModal, setLegalModal] = useState(null);
 
-      // Admin & Dashboard state
+      // Admin & Dashboard state (Owner-Only Lock)
       const [dashboardMode, setDashboardMode] = useState('customer');
-      const [isAdminUnlocked, setIsAdminUnlocked] = useState(false);
+      const [isAdminUnlocked, setIsAdminUnlocked] = useState(() => {
+        try {
+          return localStorage.getItem('brianna_owner_session') === 'verified_owner_2999';
+        } catch {
+          return false;
+        }
+      });
+      const [ownerSecretKey, setOwnerSecretKey] = useState(() => {
+        try {
+          return localStorage.getItem('brianna_owner_secret') || OWNER_DEFAULT_HASH;
+        } catch {
+          return OWNER_DEFAULT_HASH;
+        }
+      });
+      const [newOwnerSecretInput, setNewOwnerSecretInput] = useState('');
       const [adminModalOpen, setAdminModalOpen] = useState(false);
       const [adminPassInput, setAdminPassInput] = useState('');
-      const [linkHubOpen, setLinkHubOpen] = useState(false);
-      const [customDomain, setCustomDomain] = useState('brianna2999.github.io/Web-Tarot-Brianna');
       const [lang, setLang] = useState('vi');
 
       const showToast = (msg) => {
@@ -880,13 +963,82 @@
         if (!revealedCards.length) return null;
         const upright = revealedCards.filter((r) => !r.isReversed).length;
         const reversed = revealedCards.length - upright;
+        const majorCount = revealedCards.filter((r) => r.card.arcana === 'Major').length;
         const first = revealedCards[0];
         const last = revealedCards[revealedCards.length - 1];
+        const middleCards = revealedCards.slice(1, -1);
+
+        const introVi = readingIntention.trim()
+          ? `Với câu hỏi và ý định bạn vừa gửi gắm (“${readingIntention.trim()}”), trải bài ${revealedCards.length} lá từ bộ Rider–Waite–Smith mở ra một bức tranh rất rõ ràng về dòng chảy năng lượng xung quanh bạn lúc này.`
+          : `Khi kết nối với trực giác của bạn qua trải bài ${revealedCards.length} lá từ bộ Rider–Waite–Smith, vũ trụ đang phản chiếu lại những chuyển động tinh tế nhất bên trong tâm trí và hoàn cảnh hiện tại của bạn.`;
+
+        const arcanaDepthVi =
+          majorCount >= Math.ceil(revealedCards.length / 2)
+            ? `Điểm đặc biệt trong trải bài này là sự xuất hiện của ${majorCount}/${revealedCards.length} lá thuộc Bộ Ẩn Chính (Major Arcana) — dấu hiệu cho thấy đây không chỉ là chuyện nhất thời, mà là một bước ngoặt quan trọng mang theo bài học trưởng thành và định hướng dài hạn.`
+            : `Năng lượng chủ đạo đến từ các lá Bộ Ẩn Phụ (Minor Arcana), nhắc nhở rằng cục diện sắp tới chịu ảnh hưởng trực tiếp từ những hành động nhỏ, cách bạn giao tiếp và lựa chọn chủ động mỗi ngày.`;
+
+        const flowVi =
+          revealedCards.length === 1
+            ? `Lá bài duy nhất ${first.card.vi} (${first.isReversed ? 'Chiều Ngược' : 'Chiều Xuôi'}) đóng vai trò như ngọn hải đăng soi thẳng vào trọng tâm vấn đề: ${
+                first.isReversed ? first.card.revVi : first.card.upVi
+              }`
+            : `Hành trình năng lượng bắt đầu từ nền tảng của ${first.card.vi} (${
+                first.isReversed ? 'Ngược' : 'Xuôi'
+              }) — ${first.isReversed ? first.card.revVi : first.card.upVi}${
+                middleCards.length > 0
+                  ? ` Tiếp nối qua các điểm chuyển tiếp (${middleCards
+                      .map((m) => `${m.card.vi} ${m.isReversed ? 'Ngược' : 'Xuôi'}`)
+                      .join(', ')}), câu chuyện dần bộc lộ rõ những nút thắt cảm xúc lẫn cơ hội đang âm thầm hình thành.`
+                  : ''
+              } Cuối cùng, tất cả hội tụ về lá kết quả ${last.card.vi} (${
+                last.isReversed ? 'Ngược' : 'Xuôi'
+              }): ${last.isReversed ? last.card.revVi : last.card.upVi}`;
+
+        const loveCareerVi = `• Góc nhìn Tình cảm & Kết nối: ${
+          last.card.loveVi
+        } • Góc nhìn Công việc & Học tập: ${last.card.careerVi}`;
+
+        const adviceVi =
+          reversed > upright
+            ? `Lời nhắn nhủ chữa lành từ Brianna Tarot: Vì trong trải bài có ${reversed}/${revealedCards.length} lá ở chiều ngược, vũ trụ đang dịu dàng khuyên bạn đừng tự tạo áp lực phải có câu trả lời ngay lập tức. Hãy cho bản thân một khoảng lặng để lắng nghe cảm xúc thật, tháo gỡ những kỳ vọng hoặc nỗi sợ cũ trước khi đưa ra quyết định lớn.`
+            : `Lời nhắn nhủ chữa lành từ Brianna Tarot: Với ${upright}/${revealedCards.length} lá bài mang năng lượng xuôi thuận lợi, cánh cửa phía trước đang dần mở ra theo hướng tích cực. Hãy tin tưởng vào trực giác của chính mình, giữ tâm thế cởi mở, chân thành và bước từng bước vững vàng nhé.`;
+
+        const introEn = readingIntention.trim()
+          ? `Regarding the intention you set (“${readingIntention.trim()}”), this ${revealedCards.length}-card Rider–Waite–Smith spread reveals a clear narrative of the energies surrounding you right now.`
+          : `Tuning into your intuition through this ${revealedCards.length}-card Rider–Waite–Smith spread, the cards reflect both your inner emotional landscape and the external shifts unfolding around you.`;
+
+        const flowEn =
+          revealedCards.length === 1
+            ? `${first.card.en} (${first.isReversed ? 'Reversed' : 'Upright'}) serves as your core anchor: ${
+                first.isReversed ? first.card.revEn : first.card.upEn
+              }`
+            : `Your story opens with ${first.card.en} (${
+                first.isReversed ? 'Reversed' : 'Upright'
+              }) — ${first.isReversed ? first.card.revEn : first.card.upEn}${
+                middleCards.length > 0
+                  ? ` Moving through ${middleCards
+                      .map((m) => `${m.card.en} (${m.isReversed ? 'Rev' : 'Up'})`)
+                      .join(', ')}, hidden dynamics and turning points come into focus.`
+                  : ''
+              } Everything converges into ${last.card.en} (${
+                last.isReversed ? 'Reversed' : 'Upright'
+              }): ${last.isReversed ? last.card.revEn : last.card.upEn}`;
+
+        const loveCareerEn = `• Love & Relationships: ${last.card.loveEn} • Career & Studies: ${last.card.careerEn}`;
+
+        const adviceEn =
+          reversed > upright
+            ? `Brianna Tarot Guidance: With ${reversed}/${revealedCards.length} reversed cards appearing, pause gently to nurture your inner clarity and release old doubts before taking a major leap.`
+            : `Brianna Tarot Guidance: With ${upright}/${revealedCards.length} upright cards leading your spread, positive momentum is on your side—trust your intuition and move forward with calm confidence.`;
+
         return {
           upright,
           reversed,
-          vi: `${readingIntention.trim() ? `Với câu hỏi “${readingIntention.trim()}”, ` : ''}trải bài mở ra cùng ${first.card.vi} (${first.isReversed ? 'Ngược' : 'Xuôi'}) và khép lại ở ${last.card.vi} (${last.isReversed ? 'Ngược' : 'Xuôi'}). ${last.isReversed ? last.card.revVi : last.card.upVi}`,
-          en: `${readingIntention.trim() ? `For “${readingIntention.trim()}”, ` : ''}your spread opens with ${first.card.en} (${first.isReversed ? 'Reversed' : 'Upright'}) and concludes with ${last.card.en} (${last.isReversed ? 'Reversed' : 'Upright'}). ${last.isReversed ? last.card.revEn : last.card.upEn}`
+          majorCount,
+          viParagraphs: [introVi, arcanaDepthVi, flowVi, loveCareerVi],
+          enParagraphs: [introEn, flowEn, loveCareerEn],
+          adviceVi,
+          adviceEn
         };
       }, [revealedCards, readingIntention]);
 
@@ -909,6 +1061,16 @@
         const count = srv.questionCount || 1;
         setBookingForm((prev) => ({
           ...prev,
+          category:
+            srv.group === 'special-love'
+              ? 'Love & Relationship'
+              : srv.id === 'sp-career'
+              ? 'Career & Work'
+              : srv.id === 'sp-study'
+              ? 'Education & Studying'
+              : srv.id === 'sp-friendship'
+              ? 'Friendship'
+              : prev.category,
           questions: Array.from({ length: count }, (_, i) => prev.questions[i] || '')
         }));
         navigateToPage('book');
@@ -917,7 +1079,7 @@
       const handleCreateOrder = (e) => {
         e.preventDefault();
         if (!bookingForm.customerName.trim() || !bookingForm.phone.trim()) {
-          showToast(lang === 'vi' ? 'Vui lòng nhập họ tên và SĐT/Zalo.' : 'Please enter your name and phone.');
+          showToast(lang === 'vi' ? 'Vui lòng nhập đầy đủ họ tên và SĐT/Zalo.' : 'Please enter your name and phone.');
           return;
         }
         const id = `BT2026${String(orders.length + 1).padStart(4, '0')}`;
@@ -931,11 +1093,17 @@
           contactMethod: bookingForm.contactMethod,
           serviceNameVi: selectedService.nameVi,
           serviceNameEn: selectedService.nameEn,
+          category: bookingForm.category,
           amount: selectedService.price,
           transferDesc: `BRIANNA ${id}`,
           status: 'PENDING_PAYMENT',
           questions: bookingForm.questions.filter((q) => q.trim()),
-          person2: isLoveService && bookingForm.person2Name.trim() ? { name: bookingForm.person2Name.trim(), status: bookingForm.person2Status } : null,
+          preferredTime: bookingForm.preferredTime,
+          additionalInfo: bookingForm.additionalInfo.trim(),
+          person2:
+            isLoveService && bookingForm.person2Name.trim()
+              ? { name: bookingForm.person2Name.trim(), dob: bookingForm.person2Dob, status: bookingForm.person2Status }
+              : null,
           receiptPreview: null,
           receiptFileName: '',
           readingResult: null
@@ -981,59 +1149,167 @@
 
       const handleAdminLogin = (e) => {
         e.preventDefault();
-        const val = adminPassInput.trim().toUpperCase();
-        if (val === 'BRIANNA2026' || val === HOTLINE) {
+        const val = adminPassInput.trim();
+        if (val && val === ownerSecretKey) {
           setIsAdminUnlocked(true);
+          try {
+            localStorage.setItem('brianna_owner_session', 'verified_owner_2999');
+          } catch {}
           setAdminModalOpen(false);
           setAdminPassInput('');
           setDashboardMode('admin');
           navigateToPage('dashboard');
-          showToast(lang === 'vi' ? 'Đã mở quyền Admin Brianna Tarot!' : 'Admin unlocked!');
+          showToast(lang === 'vi' ? 'Xác thực chủ sở hữu thành công!' : 'Owner verified!');
         } else {
-          showToast(lang === 'vi' ? 'Sai mã Admin (dùng BRIANNA2026 hoặc 0375828109).' : 'Invalid passcode.');
+          showToast(lang === 'vi' ? 'Mã xác thực chủ sở hữu không chính xác.' : 'Access denied.');
         }
       };
 
+      const handleAdminLogout = () => {
+        setIsAdminUnlocked(false);
+        setDashboardMode('customer');
+        try {
+          localStorage.removeItem('brianna_owner_session');
+        } catch {}
+        showToast(lang === 'vi' ? 'Đã khóa quyền Admin.' : 'Admin locked.');
+      };
+
+      const handleUpdateOwnerSecret = (e) => {
+        e.preventDefault();
+        const nextKey = newOwnerSecretInput.trim();
+        if (nextKey.length < 6) {
+          showToast(lang === 'vi' ? 'Mã bí mật mới phải từ 6 ký tự trở lên.' : 'Minimum 6 characters.');
+          return;
+        }
+        setOwnerSecretKey(nextKey);
+        setNewOwnerSecretInput('');
+        try {
+          localStorage.setItem('brianna_owner_secret', nextKey);
+        } catch {}
+        showToast(lang === 'vi' ? 'Đã đổi mã bí mật Admin riêng của bạn!' : 'Owner secret updated!');
+      };
+
+      const handleDeliverReading = (e) => {
+        e.preventDefault();
+        if (!deliverModalOrder) return;
+        setOrders((prev) =>
+          prev.map((o) =>
+            o.id === deliverModalOrder.id
+              ? {
+                  ...o,
+                  status: 'COMPLETED',
+                  readingResult: {
+                    deliveredAt: new Date().toLocaleString('vi-VN'),
+                    cards: deliverCardIds.map((cid) => ({ cardId: Number(cid), isReversed: false })),
+                    interpretationVi:
+                      deliverTextVi.trim() ||
+                      'Cảm ơn bạn đã tin tưởng Brianna Tarot. Năng lượng trải bài cho thấy sự chữa lành và rõ ràng đang mở ra trong hành trình của bạn.',
+                    interpretationEn:
+                      deliverTextEn.trim() ||
+                      'Thank you for trusting Brianna Tarot. Your spread reveals steady healing and clarity unfolding on your path.'
+                  }
+                }
+              : o
+          )
+        );
+        setDeliverModalOrder(null);
+        showToast(lang === 'vi' ? `Đã trả kết quả trải bài cho đơn #${deliverModalOrder.id}!` : 'Reading delivered!');
+      };
+
+      const handleCopy = (val, label) => {
+        if (navigator.clipboard) navigator.clipboard.writeText(val);
+        showToast(lang === 'vi' ? `Đã sao chép ${label}: ${val}` : `Copied ${label}: ${val}`);
+      };
+
       const isDark = toneMode === 'dark';
-      const surfaceClass = isDark ? 'bg-[#141118] text-[#F6F0E8]' : 'bg-[#F6F0E8] text-[#2B211C]';
-      const cardClass = isDark ? 'bg-[#1E1924] border-[#D8A3A6]/20 text-[#F6F0E8]' : 'bg-[#FBF8F4] border-[#A87654]/20 text-[#2B211C]';
+      const surfaceClass = isDark ? 'bg-[#120F17] text-[#F6F0E8]' : 'bg-[#F6F0E8] text-[#2B211C]';
+      const cardClass = isDark
+        ? 'bg-[#1C1723]/95 border-[#D8A3A6]/20 text-[#F6F0E8] shadow-[0_20px_50px_-18px_rgba(0,0,0,0.6)]'
+        : 'bg-[#FBF8F4]/95 border-[#A87654]/20 text-[#2B211C] shadow-[0_20px_50px_-20px_rgba(43,33,28,0.12)]';
       const mutedClass = isDark ? 'text-[#C8B9B2]' : 'text-[#6D5B52]';
 
       return (
-        <div className={`min-h-screen transition-colors ${surfaceClass}`}>
+        <div className={`min-h-screen transition-colors duration-300 relative overflow-x-hidden ${surfaceClass}`}>
+          {/* Ambient Celestial Glows & Animated Floating Butterflies / Stars */}
+          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+            <div
+              className="absolute -top-36 -right-24 w-[520px] h-[520px] rounded-full opacity-35 blur-3xl"
+              style={{
+                background: isDark
+                  ? 'radial-gradient(circle, #5D3D5A 0%, transparent 70%)'
+                  : 'radial-gradient(circle, #F1D3D6 0%, transparent 70%)'
+              }}
+            />
+            <div
+              className="absolute top-[45%] -left-32 w-[460px] h-[460px] rounded-full opacity-25 blur-3xl"
+              style={{
+                background: isDark
+                  ? 'radial-gradient(circle, #3F2E56 0%, transparent 70%)'
+                  : 'radial-gradient(circle, #E7D5C0 0%, transparent 70%)'
+              }}
+            />
+            {/* Decorative Floating Stars */}
+            <span className="absolute top-28 left-[10%] text-[#D8A3A6] text-sm animate-twinkle">✦</span>
+            <span className="absolute top-44 right-[14%] text-[#A87654] text-base animate-twinkle" style={{ animationDelay: '1.1s' }}>✧</span>
+            <span className="absolute top-[62%] left-[8%] text-[#E6B89C] text-xs animate-twinkle" style={{ animationDelay: '2.2s' }}>✦</span>
+            <span className="absolute bottom-36 right-[12%] text-[#D8A3A6] text-sm animate-twinkle" style={{ animationDelay: '0.7s' }}>✦</span>
+          </div>
+
           {toastMsg && (
-            <div className="fixed top-20 right-4 z-50 px-4 py-3 rounded-2xl bg-[#2B211C] text-[#FBF8F4] text-xs sm:text-sm shadow-xl border border-[#D8A3A6]/40 flex items-center gap-2">
+            <div className="fixed top-20 right-4 z-50 px-4 py-3 rounded-2xl bg-[#2B211C] text-[#FBF8F4] text-xs sm:text-sm shadow-2xl border border-[#D8A3A6]/45 flex items-center gap-2.5">
               <Icon name="sparkles" className="w-4 h-4 text-[#D8A3A6] shrink-0" />
-              <span>{toastMsg}</span>
+              <span className="font-medium">{toastMsg}</span>
             </div>
           )}
 
+          {/* Top Announcement Bar */}
+          <div className={`relative z-40 text-[11px] font-semibold py-1.5 px-4 text-center border-b flex flex-wrap items-center justify-center gap-2 ${isDark ? 'bg-[#1A1522] border-[#D8A3A6]/15 text-[#E6B89C]' : 'bg-[#EFE6DC] border-[#A87654]/15 text-[#6D5B52]'}`}>
+            <span>
+              {lang === 'vi'
+                ? `✦ TAROT BRIANNA • Website Công Khai • Reader 5 Năm Kinh Nghiệm (Since 2021) • Zalo: ${HOTLINE_DISPLAY}`
+                : `✦ TAROT BRIANNA • Public Sanctuary • 5+ Years Experience Reader (Since 2021) • Zalo: ${HOTLINE_DISPLAY}`}
+            </span>
+            <button
+              type="button"
+              onClick={() => handleCopy(`https://${DOMAIN_MAIN}/`, 'Link Website')}
+              className="px-2.5 py-0.5 rounded-full bg-[#A87654]/15 hover:bg-[#A87654] hover:text-white text-[#A87654] dark:text-[#F2C3C6] font-bold transition-colors cursor-pointer"
+            >
+              {lang === 'vi' ? 'Chia sẻ link web' : 'Share Link'}
+            </button>
+          </div>
+
           {/* Header */}
-          <header className={`sticky top-0 z-40 backdrop-blur-xl border-b ${isDark ? 'bg-[#141118]/90 border-[#D8A3A6]/15' : 'bg-[#F6F0E8]/90 border-[#A87654]/15'}`}>
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
-              <button type="button" onClick={() => navigateToPage('home')} className="flex items-center gap-2.5 cursor-pointer text-left">
-                <BriannaButterflyAvatar size={42} darkBg={isDark} />
+          <header className={`sticky top-0 z-40 backdrop-blur-xl border-b ${isDark ? 'bg-[#120F17]/88 border-[#D8A3A6]/15' : 'bg-[#F6F0E8]/88 border-[#A87654]/15'}`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+              <button type="button" onClick={() => navigateToPage('home')} className="flex items-center gap-3 cursor-pointer text-left group">
+                <BriannaButterflyAvatar size={46} darkBg={isDark} />
                 <div>
-                  <span className="font-script text-2xl leading-none block text-[#A87654] dark:text-[#E6B89C]">Brianna tarot</span>
-                  <span className={`text-[10px] uppercase tracking-[0.2em] font-semibold ${mutedClass}`}>TAROT BRIANNA</span>
+                  <span className="font-script text-[26px] leading-none block text-[#A87654] dark:text-[#E6B89C] group-hover:opacity-85 transition-opacity">
+                    Brianna tarot
+                  </span>
+                  <span className={`text-[10px] uppercase tracking-[0.24em] font-bold ${mutedClass}`}>
+                    TAROT BRIANNA • EST. 2021
+                  </span>
                 </div>
               </button>
 
-              <nav className="hidden lg:flex items-center gap-1 text-sm font-medium">
+              <nav className="hidden lg:flex items-center gap-1 text-[13px] font-semibold">
                 {[
                   { id: 'home', vi: 'Trang chủ', en: 'Home' },
                   { id: 'pricing', vi: 'Bảng giá', en: 'Price List' },
                   { id: 'reading', vi: 'Trải bài Tarot', en: 'Tarot Reading' },
                   { id: 'library', vi: 'Thư viện 78 lá', en: '78 Cards' },
-                  { id: 'book', vi: 'Đặt lịch', en: 'Book' },
+                  { id: 'book', vi: 'Đặt lịch 1:1', en: 'Book 1:1' },
                   { id: 'dashboard', vi: 'Đơn hàng', en: 'Orders' }
                 ].map((n) => (
                   <button
                     key={n.id}
                     type="button"
                     onClick={() => navigateToPage(n.id)}
-                    className={`px-3 py-2 rounded-full cursor-pointer transition-colors ${
-                      activePage === n.id ? 'bg-[#D8A3A6]/25 text-[#A87654] font-bold' : 'hover:bg-[#A87654]/10'
+                    className={`px-3.5 py-2 rounded-full cursor-pointer transition-all ${
+                      activePage === n.id
+                        ? 'bg-[#D8A3A6]/25 text-[#A87654] dark:text-[#F2C3C6] font-bold shadow-xs'
+                        : 'hover:bg-[#A87654]/10'
                     }`}
                   >
                     {lang === 'vi' ? n.vi : n.en}
@@ -1045,9 +1321,9 @@
                 <button
                   type="button"
                   onClick={() => setToneMode((m) => (m === 'hybrid' ? 'dark' : m === 'dark' ? 'light' : 'hybrid'))}
-                  className="px-3 py-1.5 rounded-full border border-[#A87654]/30 text-xs font-bold cursor-pointer flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-full border border-[#A87654]/30 text-xs font-bold cursor-pointer flex items-center gap-1.5 hover:bg-[#A87654]/10 transition-colors"
                 >
-                  <Icon name={isDark ? 'moon' : 'sun'} className="w-3.5 h-3.5" />
+                  <Icon name={isDark ? 'moon' : 'sun'} className="w-3.5 h-3.5 text-[#A87654]" />
                   <span className="hidden sm:inline">
                     {toneMode === 'hybrid' ? (lang === 'vi' ? 'Sáng–Tối' : 'Hybrid') : toneMode === 'dark' ? 'Dark' : 'Light'}
                   </span>
@@ -1056,7 +1332,7 @@
                 <button
                   type="button"
                   onClick={() => setLang((l) => (l === 'vi' ? 'en' : 'vi'))}
-                  className="px-3 py-1.5 rounded-full border border-[#A87654]/30 text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-full border border-[#A87654]/30 text-xs font-bold cursor-pointer hover:bg-[#A87654]/10 transition-colors"
                 >
                   {lang === 'vi' ? 'VI | EN' : 'EN | VI'}
                 </button>
@@ -1064,7 +1340,7 @@
                 <button
                   type="button"
                   onClick={() => navigateToPage('book')}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white text-xs font-bold cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white text-xs font-bold cursor-pointer shadow-sm transition-all"
                 >
                   <Icon name="sparkles" className="w-3.5 h-3.5" />
                   <span>{lang === 'vi' ? 'Đặt lịch ngay' : 'Book Now'}</span>
@@ -1081,20 +1357,20 @@
             </div>
 
             {mobileMenuOpen && (
-              <div className={`lg:hidden px-4 py-3 border-t space-y-1.5 ${isDark ? 'bg-[#141118] border-[#D8A3A6]/15' : 'bg-[#F6F0E8] border-[#A87654]/15'}`}>
+              <div className={`lg:hidden px-4 py-3 border-t space-y-1.5 ${isDark ? 'bg-[#120F17] border-[#D8A3A6]/15' : 'bg-[#F6F0E8] border-[#A87654]/15'}`}>
                 {[
                   { id: 'home', vi: 'Trang chủ', en: 'Home' },
-                  { id: 'pricing', vi: 'Bảng giá', en: 'Price List' },
-                  { id: 'reading', vi: 'Trải bài tự động', en: 'Automated Reading' },
-                  { id: 'library', vi: 'Thư viện 78 lá', en: '78 Cards' },
+                  { id: 'pricing', vi: 'Bảng giá dịch vụ', en: 'Price List' },
+                  { id: 'reading', vi: 'Trải bài tự động (Free)', en: 'Automated Reading' },
+                  { id: 'library', vi: 'Thư viện 78 lá RWS', en: '78-Card Library' },
                   { id: 'book', vi: 'Đặt lịch Reader 1:1', en: 'Book 1:1' },
-                  { id: 'dashboard', vi: 'Đơn hàng & Admin', en: 'Orders & Admin' }
+                  { id: 'dashboard', vi: 'Tra cứu đơn hàng', en: 'Orders' }
                 ].map((n) => (
                   <button
                     key={n.id}
                     type="button"
                     onClick={() => navigateToPage(n.id)}
-                    className="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#A87654]/10"
+                    className="block w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold cursor-pointer hover:bg-[#A87654]/10"
                   >
                     {lang === 'vi' ? n.vi : n.en}
                   </button>
@@ -1105,142 +1381,319 @@
 
           {/* HOME */}
           {activePage === 'home' && (
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div className="lg:col-span-7 space-y-5">
-                  <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D8A3A6]/20 text-xs font-bold text-[#A87654]">
-                    <Icon name="sparkles" className="w-3.5 h-3.5" />
-                    <span>Since 2021 • {lang === 'vi' ? 'Reader 5 Năm Kinh Nghiệm' : '5+ Years Experience Reader'}</span>
+            <div className="relative z-10">
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 lg:py-16">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-7 space-y-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D8A3A6]/20 border border-[#D8A3A6]/35 text-xs font-bold text-[#A87654] dark:text-[#F2C3C6]">
+                      <Icon name="sparkles" className="w-3.5 h-3.5" />
+                      <span>Since 2021 • {lang === 'vi' ? 'Reader 5 Năm Kinh Nghiệm' : '5+ Years Experience Reader'}</span>
+                    </div>
+                    <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12]">
+                      {lang === 'vi'
+                        ? 'Vũ Trụ Luôn Có Những Thông Điệp Dành Cho Bạn'
+                        : 'The Universe Always Holds Messages Meant For You'}
+                    </h1>
+                    <p className={`text-base sm:text-lg leading-relaxed max-w-2xl ${mutedClass}`}>
+                      {lang === 'vi'
+                        ? 'Đồng hành cùng bạn từ năm 2021 với hơn 5 năm kinh nghiệm luận giải Rider–Waite–Smith chuyên sâu trong tình cảm, học tập, công việc và chữa lành nội tâm.'
+                        : 'Guiding souls since 2021 with 5+ years of Rider–Waite–Smith Tarot reading experience in love, studies, career, and inner healing.'}
+                    </p>
+                    <div className="grid grid-cols-3 gap-3 max-w-md pt-1">
+                      <div className={`rounded-2xl p-3.5 border ${cardClass}`}>
+                        <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">Since 2021</p>
+                        <p className={`text-[11px] font-medium ${mutedClass}`}>{lang === 'vi' ? '5 năm kinh nghiệm' : '5+ yrs experience'}</p>
+                      </div>
+                      <div className={`rounded-2xl p-3.5 border ${cardClass}`}>
+                        <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">78 Lá</p>
+                        <p className={`text-[11px] font-medium ${mutedClass}`}>{lang === 'vi' ? 'Chuẩn RWS 1909' : '1909 RWS Deck'}</p>
+                      </div>
+                      <div className={`rounded-2xl p-3.5 border ${cardClass}`}>
+                        <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">1:1</p>
+                        <p className={`text-[11px] font-medium ${mutedClass}`}>{lang === 'vi' ? 'Tư vấn tận tâm' : 'Private Reader'}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-3.5 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => navigateToPage('reading')}
+                        className="btn-shimmer px-6 py-3.5 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer shadow-lg hover:-translate-y-0.5 transition-all flex items-center gap-2"
+                      >
+                        <Icon name="sparkles" className="w-4 h-4" />
+                        <span>{lang === 'vi' ? 'Trải bài tự động miễn phí' : 'Free Automated Reading'}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => navigateToPage('book')}
+                        className={`px-6 py-3.5 rounded-full font-bold text-sm border cursor-pointer hover:-translate-y-0.5 transition-all flex items-center gap-2 ${
+                          isDark ? 'border-[#D8A3A6] text-[#F6F0E8] hover:bg-[#D8A3A6] hover:text-[#23191E]' : 'border-[#2B211C] text-[#2B211C] hover:bg-[#2B211C] hover:text-white'
+                        }`}
+                      >
+                        <Icon name="calendar" className="w-4 h-4" />
+                        <span>{lang === 'vi' ? 'Đặt lịch xem Tarot 1:1' : 'Book 1:1 Reading'}</span>
+                      </button>
+                    </div>
                   </div>
-                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12]">
-                    {lang === 'vi'
-                      ? 'Vũ Trụ Luôn Có Những Thông Điệp Dành Cho Bạn'
-                      : 'The Universe Always Holds Messages Meant For You'}
-                  </h1>
-                  <p className={`text-base leading-relaxed max-w-2xl ${mutedClass}`}>
-                    {lang === 'vi'
-                      ? 'Đồng hành cùng bạn từ năm 2021 với hơn 5 năm kinh nghiệm luận giải Rider–Waite–Smith chuyên sâu trong tình cảm, học tập, công việc và chữa lành nội tâm.'
-                      : 'Guiding souls since 2021 with 5+ years of Rider–Waite–Smith Tarot reading experience in love, studies, career, and inner healing.'}
-                  </p>
-                  <div className="grid grid-cols-3 gap-3 max-w-md pt-1">
-                    <div className={`rounded-2xl p-3 border ${cardClass}`}>
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">Since 2021</p>
-                      <p className={`text-[11px] ${mutedClass}`}>{lang === 'vi' ? '5 năm kinh nghiệm' : '5+ yrs experience'}</p>
+
+                  <div className={`lg:col-span-5 rounded-[32px] p-7 sm:p-8 border text-center relative overflow-hidden ${cardClass}`}>
+                    {/* Animated Accent Butterflies */}
+                    <svg viewBox="0 0 40 40" className="w-6 h-6 absolute top-5 right-7 text-[#D8A3A6] animate-butterfly-1 pointer-events-none" fill="currentColor">
+                      <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                      <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                    </svg>
+                    <svg viewBox="0 0 40 40" className="w-5 h-5 absolute bottom-28 left-6 text-[#A87654] animate-butterfly-2 pointer-events-none" fill="currentColor">
+                      <path d="M20 20 C12 10, 2 10, 4 19 C5 24, 13 25, 20 22 C12 25, 7 32, 12 35 C16 37, 19 30, 20 23 Z" />
+                      <path d="M20 20 C28 10, 38 10, 36 19 C35 24, 27 25, 20 22 C28 25, 33 32, 28 35 C24 37, 21 30, 20 23 Z" />
+                    </svg>
+
+                    <div className="animate-float-slow">
+                      <BriannaButterflyAvatar size={132} showScript={true} darkBg={isDark} />
                     </div>
-                    <div className={`rounded-2xl p-3 border ${cardClass}`}>
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">78 Lá</p>
-                      <p className={`text-[11px] ${mutedClass}`}>{lang === 'vi' ? 'Chuẩn RWS 1909' : '1909 RWS Deck'}</p>
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654] mt-1">
+                      Est. 2021 • 5+ Years Tarot Reader
+                    </p>
+                    <p className={`text-xs italic mt-1 ${mutedClass}`}>
+                      “Listen to Your Intuition, Discover Your Answers.”
+                    </p>
+                    <div className="mt-5 grid grid-cols-3 gap-3">
+                      {[17, 6, 19].map((cid, idx) => (
+                        <div
+                          key={cid}
+                          onClick={() => setSelectedCardModal(FULL_TAROT_DECK[cid])}
+                          style={{ animationDelay: `${idx * 0.14}s` }}
+                          className="aspect-[2/3.2] cursor-pointer hover:-translate-y-2 hover:rotate-1 transition-all duration-300 animate-card-deal"
+                        >
+                          <TarotCardFaceSVG card={FULL_TAROT_DECK[cid]} lang={lang} />
+                        </div>
+                      ))}
                     </div>
-                    <div className={`rounded-2xl p-3 border ${cardClass}`}>
-                      <p className="font-display text-xl sm:text-2xl font-bold text-[#A87654]">1:1</p>
-                      <p className={`text-[11px] ${mutedClass}`}>{lang === 'vi' ? 'Tư vấn tận tâm' : 'Private Reader'}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => navigateToPage('reading')}
-                      className="px-6 py-3.5 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer shadow-md"
-                    >
-                      {lang === 'vi' ? 'Trải bài tự động miễn phí' : 'Free Automated Reading'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateToPage('book')}
-                      className={`px-6 py-3.5 rounded-full font-bold text-sm border cursor-pointer ${
-                        isDark ? 'border-[#D8A3A6] text-[#F6F0E8]' : 'border-[#2B211C] text-[#2B211C]'
-                      }`}
-                    >
-                      {lang === 'vi' ? 'Đặt lịch xem Tarot 1:1' : 'Book 1:1 Reading'}
-                    </button>
                   </div>
                 </div>
+              </section>
 
-                <div className={`lg:col-span-5 rounded-[32px] p-7 border text-center shadow-xl ${cardClass}`}>
-                  <BriannaButterflyAvatar size={130} showScript={true} darkBg={isDark} />
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#A87654] mt-1">
-                    Est. 2021 • 5+ Years Tarot Reader
-                  </p>
-                  <div className="mt-4 grid grid-cols-3 gap-3">
-                    {[17, 6, 19].map((cid) => (
-                      <div key={cid} onClick={() => setSelectedCardModal(FULL_TAROT_DECK[cid])} className="aspect-[2/3.2] cursor-pointer hover:-translate-y-1 transition-transform">
-                        <TarotCardFaceSVG card={FULL_TAROT_DECK[cid]} lang={lang} />
+              {/* Hybrid Contrast Band: Dual Experience + 5-Step Process */}
+              <section className={`py-16 border-y ${toneMode === 'light' ? 'bg-[#EFE6DC] border-[#A87654]/15 text-[#2B211C]' : 'bg-[#17131E] border-[#D8A3A6]/15 text-[#F6F0E8]'}`}>
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-14">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className={`rounded-3xl p-7 border ${toneMode === 'light' ? 'bg-[#FBF8F4] border-[#A87654]/20' : 'bg-[#211B2B] border-[#D8A3A6]/25'}`}>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D8A3A6]">
+                        {lang === 'vi' ? 'TRẢI BÀI TỰ ĐỘNG 24/7' : 'AUTOMATED READING 24/7'}
+                      </span>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1 mb-2.5">
+                        {lang === 'vi' ? '1. Rút Bài & Luận Giải Tổng Kết Miễn Phí' : '1. Free Automated 78-Card Reading'}
+                      </h2>
+                      <p className={`text-sm leading-relaxed mb-5 ${toneMode === 'light' ? 'text-[#6D5B52]' : 'text-[#C8B9B2]'}`}>
+                        {lang === 'vi'
+                          ? 'Chọn 1 trong 5 trải bài (1 lá, 3 lá, Tình cảm 5 lá, Công việc 4 lá hoặc Celtic Cross 10 lá) từ bộ Rider–Waite–Smith 1909 và nhận lời luận giải tổng kết ngay lập tức.'
+                          : 'Pick from 5 classic spreads using the 1909 Rider–Waite–Smith deck with instant card-by-card & overall synthesis.'}
+                      </p>
+                      <button type="button" onClick={() => navigateToPage('reading')} className="px-5 py-2.5 rounded-full bg-[#D8A3A6] text-[#23191E] font-bold text-xs cursor-pointer hover:opacity-90">
+                        {lang === 'vi' ? 'Bắt đầu trải bài miễn phí →' : 'Start Free Spread →'}
+                      </button>
+                    </div>
+
+                    <div className={`rounded-3xl p-7 border ${toneMode === 'light' ? 'bg-[#FBF8F4] border-[#A87654]/20' : 'bg-[#211B2B] border-[#E6B89C]/25'}`}>
+                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E6B89C]">
+                        {lang === 'vi' ? 'ĐẶT LỊCH READER 1:1 (SINCE 2021)' : 'PERSONAL 1:1 READER (SINCE 2021)'}
+                      </span>
+                      <h2 className="font-display text-2xl sm:text-3xl font-bold mt-1 mb-2.5">
+                        {lang === 'vi' ? '2. Trải Bài Thủ Công Chuyên Sâu 1:1' : '2. Tailored 1:1 Human Tarot Reading'}
+                      </h2>
+                      <p className={`text-sm leading-relaxed mb-5 ${toneMode === 'light' ? 'text-[#6D5B52]' : 'text-[#C8B9B2]'}`}>
+                        {lang === 'vi'
+                          ? 'Gửi câu hỏi riêng của bạn với các gói câu hỏi lẻ từ 15.000đ, gói chủ đề 130.000đ hoặc phiên tư vấn 15–50 phút. Thanh toán VietQR Vietcombank nhanh chóng.'
+                          : 'Submit your personal questions from 15,000 VND, 130,000 VND topic spreads, or 15–50 min sessions via VietQR.'}
+                      </p>
+                      <button type="button" onClick={() => navigateToPage('book')} className="px-5 py-2.5 rounded-full bg-[#A87654] text-white font-bold text-xs cursor-pointer hover:bg-[#8E6142]">
+                        {lang === 'vi' ? 'Đặt lịch xem 1:1 ngay →' : 'Book 1:1 Session →'}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* 5-Step Process */}
+                  <div>
+                    <div className="text-center mb-8">
+                      <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#D8A3A6]">
+                        {lang === 'vi' ? 'QUY TRÌNH ĐẶT LỊCH' : 'HOW IT WORKS'}
+                      </span>
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold mt-1">
+                        {lang === 'vi' ? '5 Bước Đơn Giản Để Nhận Trải Bài' : '5 Simple Steps to Your Reading'}
+                      </h3>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
+                      {[
+                        { n: '01', vi: 'Chọn gói Tarot', en: 'Choose Package' },
+                        { n: '02', vi: 'Gửi câu hỏi', en: 'Submit Questions' },
+                        { n: '03', vi: 'Quét mã VietQR', en: 'Scan VietQR' },
+                        { n: '04', vi: 'Tải lên Bill CK', en: 'Upload Receipt' },
+                        { n: '05', vi: 'Nhận kết quả', en: 'Receive Reading' }
+                      ].map((s) => (
+                        <div key={s.n} className={`rounded-2xl p-4 border text-center ${toneMode === 'light' ? 'bg-[#FBF8F4] border-[#A87654]/20' : 'bg-[#211B2B] border-[#D8A3A6]/20'}`}>
+                          <span className="font-display text-2xl font-bold text-[#D8A3A6]">{s.n}</span>
+                          <p className="font-bold text-xs sm:text-sm mt-1">{lang === 'vi' ? s.vi : s.en}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Featured Packages + Client Reviews */}
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+                <div>
+                  <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">
+                        {lang === 'vi' ? 'GÓI DỊCH VỤ NỔI BẬT' : 'POPULAR PACKAGES'}
+                      </span>
+                      <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1">
+                        {lang === 'vi' ? 'Được Khách Hàng Lựa Chọn Nhiều Nhất' : 'Most Selected Tarot Packages'}
+                      </h2>
+                    </div>
+                    <button type="button" onClick={() => navigateToPage('pricing')} className="text-xs font-bold text-[#A87654] hover:underline cursor-pointer">
+                      {lang === 'vi' ? 'Xem toàn bộ 13 gói & bảng giá →' : 'View all 13 packages →'}
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {services.filter((s) => ['q-2', 'sp-love', 'time-30'].includes(s.id)).map((srv) => (
+                      <div key={srv.id} className={`rounded-3xl p-6 border flex flex-col justify-between hover:-translate-y-1 transition-transform ${cardClass}`}>
+                        <div>
+                          <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#D8A3A6]/20 text-[#A87654] mb-3">
+                            {lang === 'vi' ? '✦ Được chọn nhiều' : '✦ Most Popular'}
+                          </span>
+                          <h3 className="font-display text-2xl font-bold mb-1">{lang === 'vi' ? srv.nameVi : srv.nameEn}</h3>
+                          <p className="text-2xl font-extrabold text-[#A87654] tabular-nums mb-3">
+                            {srv.price.toLocaleString('vi-VN')} VND
+                          </p>
+                          <p className={`text-sm leading-relaxed mb-5 ${mutedClass}`}>{lang === 'vi' ? srv.descVi : srv.descEn}</p>
+                        </div>
+                        <button type="button" onClick={() => handleSelectService(srv)} className="w-full py-3 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer transition-colors">
+                          {lang === 'vi' ? 'Chọn gói này' : 'Select Package'}
+                        </button>
                       </div>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              {/* Reviews */}
-              <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-                {reviews.map((r) => (
-                  <div key={r.id} className={`rounded-3xl p-6 border ${cardClass}`}>
-                    <div className="flex gap-1 text-[#A87654] mb-3">
-                      {Array.from({ length: r.rating }).map((_, i) => (
-                        <Icon key={i} name="star" className="w-4 h-4" />
-                      ))}
-                    </div>
-                    <p className="text-sm italic leading-relaxed mb-4">“{lang === 'vi' ? r.commentVi : r.commentEn}”</p>
-                    <p className="font-bold text-sm">{r.name}</p>
-                    <p className={`text-xs ${mutedClass}`}>{r.service}</p>
+                {/* Reviews */}
+                <div>
+                  <div className="text-center mb-8">
+                    <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">
+                      {lang === 'vi' ? 'CẢM NHẬN THỰC TẾ' : 'CLIENT REVIEWS'}
+                    </span>
+                    <h2 className="font-display text-3xl sm:text-4xl font-bold mt-1">
+                      {lang === 'vi' ? 'Chia Sẻ Từ Khách Hàng Đã Trải Nghiệm' : 'Words From Our Clients'}
+                    </h2>
                   </div>
-                ))}
-              </div>
-            </section>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {reviews.map((r) => (
+                      <div key={r.id} className={`rounded-3xl p-6 border ${cardClass}`}>
+                        <div className="flex gap-1 text-[#A87654] mb-3">
+                          {Array.from({ length: r.rating }).map((_, i) => (
+                            <Icon key={i} name="star" className="w-4 h-4" />
+                          ))}
+                        </div>
+                        <p className="text-sm italic leading-relaxed mb-4">“{lang === 'vi' ? r.commentVi : r.commentEn}”</p>
+                        <p className="font-bold text-sm">{r.name}</p>
+                        <p className={`text-xs ${mutedClass}`}>{r.service}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            </div>
           )}
 
           {/* PRICING */}
           {activePage === 'pricing' && (
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
               <div className="text-center max-w-2xl mx-auto">
-                <h1 className="font-display text-4xl sm:text-5xl font-bold">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">
+                  {lang === 'vi' ? 'BẢNG GIÁ NIÊM YẾT' : 'OFFICIAL PRICE LIST'}
+                </span>
+                <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">
                   {lang === 'vi' ? 'Bảng Giá Dịch Vụ Tarot Brianna' : 'Brianna Tarot Price List'}
                 </h1>
                 <p className={`text-sm mt-2 ${mutedClass}`}>
                   {lang === 'vi' ? 'Niêm yết chính xác bằng VND — Chọn gói để đặt lịch ngay.' : 'Exact VND pricing — Select a package to book.'}
                 </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {services.map((srv) => (
-                  <div key={srv.id} className={`rounded-3xl p-6 border flex flex-col justify-between ${cardClass}`}>
-                    <div>
-                      <h3 className="font-display text-2xl font-bold mb-1">{lang === 'vi' ? srv.nameVi : srv.nameEn}</h3>
-                      <p className="text-2xl font-extrabold text-[#A87654] tabular-nums mb-3">
-                        {srv.price.toLocaleString('vi-VN')} VND
-                      </p>
-                      <p className={`text-sm mb-4 ${mutedClass}`}>{lang === 'vi' ? srv.descVi : srv.descEn}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleSelectService(srv)}
-                      className="w-full py-3 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer"
-                    >
-                      {lang === 'vi' ? 'Chọn gói này' : 'Select Package'}
-                    </button>
+
+              {[
+                { key: 'individual', titleVi: 'A. Gói Câu Hỏi Lẻ (15.000đ – 89.000đ)', titleEn: 'A. Individual Questions (15,000 – 89,000 VND)' },
+                { key: 'time', titleVi: 'B. Gói Trải Bài Theo Thời Gian (15 – 50 Phút)', titleEn: 'B. Time-Based Packages (15 – 50 Mins)' },
+                { key: 'special-love', titleVi: 'C1. Chủ Đề Tình Cảm – Đồng Giá 130.000 VND', titleEn: 'C1. Love & Relationship Topics – 130,000 VND Each' },
+                { key: 'special-life', titleVi: 'C2. Chủ Đề Cuộc Sống & Sự Nghiệp – Đồng Giá 130.000 VND', titleEn: 'C2. Life & Career Topics – 130,000 VND Each' }
+              ].map((sec) => (
+                <div key={sec.key} className="space-y-5">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold border-b border-[#A87654]/20 pb-2.5">
+                    {lang === 'vi' ? sec.titleVi : sec.titleEn}
+                  </h2>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {services.filter((s) => s.group === sec.key).map((srv) => (
+                      <div key={srv.id} className={`rounded-3xl p-6 border flex flex-col justify-between relative ${srv.popular ? 'border-[#A87654] ring-1 ring-[#A87654]/30' : ''} ${cardClass}`}>
+                        {srv.popular && (
+                          <span className="absolute -top-3 right-6 px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#D8A3A6] text-[#23191E]">
+                            {lang === 'vi' ? '✦ Phổ biến' : '✦ Popular'}
+                          </span>
+                        )}
+                        <div>
+                          <h3 className="font-display text-2xl font-bold mb-1">{lang === 'vi' ? srv.nameVi : srv.nameEn}</h3>
+                          <p className="text-2xl font-extrabold text-[#A87654] tabular-nums mb-3">
+                            {srv.price.toLocaleString('vi-VN')} VND
+                          </p>
+                          <p className={`text-sm mb-4 ${mutedClass}`}>{lang === 'vi' ? srv.descVi : srv.descEn}</p>
+                          <ul className="space-y-1.5 mb-6 text-xs">
+                            {(lang === 'vi' ? srv.detailsVi : srv.detailsEn).map((d, i) => (
+                              <li key={i} className="flex items-center gap-2">
+                                <Icon name="check" className="w-3.5 h-3.5 text-[#A87654] shrink-0" />
+                                <span>{d}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleSelectService(srv)}
+                          className="w-full py-3 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer transition-colors"
+                        >
+                          {lang === 'vi' ? 'Chọn gói này' : 'Select Package'}
+                        </button>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </section>
           )}
 
           {/* AUTOMATED READING */}
           {activePage === 'reading' && (
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+            <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
               <div className="text-center max-w-2xl mx-auto">
-                <h1 className="font-display text-4xl sm:text-5xl font-bold">
-                  {lang === 'vi' ? 'Trải Bài Tarot Tự Động (78 Lá RWS)' : 'Automated 78-Card Tarot Reading'}
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">
+                  {lang === 'vi' ? 'BỘ BÀI RIDER–WAITE–SMITH (1909)' : '1909 RIDER–WAITE–SMITH DECK'}
+                </span>
+                <h1 className="font-display text-4xl sm:text-5xl font-bold mt-1">
+                  {lang === 'vi' ? 'Trải Bài Tarot Tự Động Miễn Phí' : 'Free Automated Tarot Reading'}
                 </h1>
+                <p className={`text-sm mt-2 ${mutedClass}`}>
+                  {lang === 'vi'
+                    ? 'Hít thở sâu 3 nhịp, tập trung vào câu hỏi của bạn và chọn trải bài bên dưới.'
+                    : 'Take three slow breaths, focus on your question, and select a spread below.'}
+                </p>
               </div>
 
               <div className={`rounded-3xl p-6 border space-y-4 ${cardClass}`}>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
                   {SPREAD_TYPES.map((sp) => (
                     <button
                       key={sp.id}
                       type="button"
                       onClick={() => shuffleCards(sp.id)}
-                      className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer ${
-                        selectedSpreadId === sp.id ? 'bg-[#A87654] text-white' : 'border border-[#A87654]/25'
+                      className={`p-3 rounded-2xl border text-left text-xs font-bold cursor-pointer transition-all ${
+                        selectedSpreadId === sp.id ? 'bg-[#A87654] text-white border-[#A87654] shadow-sm' : 'border-[#A87654]/25 hover:border-[#A87654]'
                       }`}
                     >
                       {lang === 'vi' ? sp.nameVi : sp.nameEn}
@@ -1274,9 +1727,15 @@
               </div>
 
               {revealedCards.length === 0 ? (
-                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5">
+                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-11 gap-2.5 sm:gap-3">
                   {shuffledDeck.slice(0, 22).map((c, idx) => (
-                    <button key={c.id} type="button" onClick={() => handlePickDeckCard(idx)} className="aspect-[2/3.2] cursor-pointer">
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => handlePickDeckCard(idx)}
+                      style={{ animationDelay: `${(idx % 11) * 0.04}s` }}
+                      className="aspect-[2/3.2] cursor-pointer hover:-translate-y-2 hover:scale-105 transition-all duration-300 animate-card-deal"
+                    >
                       <TarotCardBackSVG isSelected={pickedIndices.includes(idx)} />
                     </button>
                   ))}
@@ -1285,12 +1744,16 @@
                 <div className="space-y-8">
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                     {revealedCards.map((item, idx) => (
-                      <div key={idx} className={`rounded-3xl p-5 border ${cardClass}`}>
+                      <div
+                        key={idx}
+                        style={{ animationDelay: `${idx * 0.12}s` }}
+                        className={`rounded-3xl p-5 border animate-card-deal hover:-translate-y-1 transition-transform ${cardClass}`}
+                      >
                         <p className="text-xs font-bold text-[#A87654] mb-2">
                           {lang === 'vi' ? item.positionVi : item.positionEn} •{' '}
                           {item.isReversed ? (lang === 'vi' ? 'Ngược' : 'Reversed') : (lang === 'vi' ? 'Xuôi' : 'Upright')}
                         </p>
-                        <div className="w-36 mx-auto aspect-[2/3.3] my-3">
+                        <div className="w-36 mx-auto aspect-[2/3.3] my-3 hover:scale-105 transition-transform duration-300">
                           <TarotCardFaceSVG card={item.card} isReversed={item.isReversed} lang={lang} />
                         </div>
                         <h3 className="font-display text-xl font-bold text-center">
@@ -1306,14 +1769,45 @@
                   </div>
 
                   {overallSummary && (
-                    <div className={`rounded-3xl p-6 sm:p-8 border space-y-3 ${cardClass}`}>
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold">
-                        {lang === 'vi' ? 'Lời Luận Giải Tổng Kết Cả Trải Bài' : 'Overall Reading Synthesis'}
-                      </h3>
-                      <p className="text-xs font-bold text-[#A87654]">
-                        {overallSummary.upright} {lang === 'vi' ? 'Xuôi' : 'Upright'} • {overallSummary.reversed} {lang === 'vi' ? 'Ngược' : 'Reversed'}
-                      </p>
-                      <p className="text-sm leading-relaxed">{lang === 'vi' ? overallSummary.vi : overallSummary.en}</p>
+                    <div className={`rounded-3xl p-6 sm:p-8 border space-y-4 ${cardClass}`}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold">
+                          {lang === 'vi' ? 'Lời Luận Giải Tổng Kết Cả Trải Bài' : 'Overall Reading Synthesis'}
+                        </h3>
+                        <div className="flex flex-wrap gap-2 text-xs font-bold">
+                          <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700">
+                            {overallSummary.upright} {lang === 'vi' ? 'Xuôi' : 'Upright'}
+                          </span>
+                          <span className="px-3 py-1 rounded-full bg-rose-500/15 text-rose-700">
+                            {overallSummary.reversed} {lang === 'vi' ? 'Ngược' : 'Reversed'}
+                          </span>
+                          <span className="px-3 py-1 rounded-full bg-[#A87654]/15 text-[#A87654]">
+                            {overallSummary.majorCount} Major Arcana
+                          </span>
+                        </div>
+                      </div>
+                      <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed">
+                        {(lang === 'vi' ? overallSummary.viParagraphs : overallSummary.enParagraphs).map((para, i) => (
+                          <p key={i}>{para}</p>
+                        ))}
+                      </div>
+                      <div className={`p-4 rounded-2xl border text-xs sm:text-sm font-medium leading-relaxed ${isDark ? 'bg-[#141118]/80 border-[#D8A3A6]/25 text-[#F2C3C6]' : 'bg-[#F6F0E8] border-[#A87654]/25 text-[#2B211C]'}`}>
+                        {lang === 'vi' ? overallSummary.adviceVi : overallSummary.adviceEn}
+                      </div>
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[#A87654]/15">
+                        <span className={`text-xs ${mutedClass}`}>
+                          {lang === 'vi'
+                            ? 'Muốn Reader 5 năm kinh nghiệm trải bài riêng cho câu chuyện của bạn?'
+                            : 'Want our 5+ yrs Reader to do a private 1:1 spread for your story?'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => navigateToPage('book')}
+                          className="px-5 py-2.5 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white text-xs font-bold cursor-pointer"
+                        >
+                          {lang === 'vi' ? 'Đặt lịch Reader 1:1 →' : 'Book 1:1 Reading →'}
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1363,23 +1857,28 @@
 
           {/* BOOKING */}
           {activePage === 'book' && (
-            <section className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-              <form onSubmit={handleCreateOrder} className={`rounded-3xl p-6 sm:p-8 border space-y-5 ${cardClass}`}>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h1 className="font-display text-3xl sm:text-4xl font-bold">
-                    {lang === 'vi' ? 'Đặt Lịch Xem Tarot 1:1' : 'Book a 1:1 Reading'}
-                  </h1>
-                  <span className="px-3 py-1 rounded-full bg-[#D8A3A6]/20 text-xs font-bold text-[#A87654]">
+            <section className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12">
+              <form onSubmit={handleCreateOrder} className={`rounded-3xl p-6 sm:p-9 border space-y-5 ${cardClass}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#A87654]/15 pb-4">
+                  <div>
+                    <h1 className="font-display text-3xl sm:text-4xl font-bold">
+                      {lang === 'vi' ? 'Đặt Lịch Xem Tarot 1:1' : 'Book a 1:1 Reading'}
+                    </h1>
+                    <p className={`text-xs mt-1 ${mutedClass}`}>
+                      {lang === 'vi' ? 'Thông tin của bạn được bảo mật tuyệt đối 1:1.' : 'Your details remain strictly private.'}
+                    </p>
+                  </div>
+                  <span className="px-3.5 py-1.5 rounded-full bg-[#D8A3A6]/20 text-xs font-bold text-[#A87654]">
                     {lang === 'vi' ? 'Reader 5 năm kinh nghiệm • Since 2021' : '5+ Yrs Experience • Since 2021'}
                   </span>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'Gói dịch vụ' : 'Service'}</label>
+                  <label className="block text-xs font-bold mb-1.5">{lang === 'vi' ? 'Gói dịch vụ Tarot *' : 'Service Package *'}</label>
                   <select
                     value={selectedServiceId}
                     onChange={(e) => handleSelectService(services.find((s) => s.id === e.target.value) || services[0])}
-                    className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    className={`w-full px-4 py-3 rounded-2xl border text-sm font-semibold ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
                   >
                     {services.map((s) => (
                       <option key={s.id} value={s.id}>
@@ -1390,56 +1889,154 @@
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    required
-                    value={bookingForm.customerName}
-                    onChange={(e) => setBookingForm({ ...bookingForm, customerName: e.target.value })}
-                    placeholder={lang === 'vi' ? 'Họ và tên *' : 'Full Name *'}
-                    className={`px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
-                  />
-                  <input
-                    type="tel"
-                    required
-                    value={bookingForm.phone}
-                    onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
-                    placeholder={lang === 'vi' ? 'SĐT / Zalo *' : 'Phone / Zalo *'}
-                    className={`px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
-                  />
+                  <div>
+                    <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'Họ và tên *' : 'Full Name *'}</label>
+                    <input
+                      type="text"
+                      required
+                      value={bookingForm.customerName}
+                      onChange={(e) => setBookingForm({ ...bookingForm, customerName: e.target.value })}
+                      placeholder="Nguyễn Minh Anh"
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'Ngày sinh' : 'Date of Birth'}</label>
+                    <input
+                      type="date"
+                      value={bookingForm.dob}
+                      onChange={(e) => setBookingForm({ ...bookingForm, dob: e.target.value })}
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'SĐT / Zalo *' : 'Phone / Zalo *'}</label>
+                    <input
+                      type="tel"
+                      required
+                      value={bookingForm.phone}
+                      onChange={(e) => setBookingForm({ ...bookingForm, phone: e.target.value })}
+                      placeholder={HOTLINE}
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'Email nhận kết quả' : 'Contact Email'}</label>
+                    <input
+                      type="email"
+                      value={bookingForm.email}
+                      onChange={(e) => setBookingForm({ ...bookingForm, email: e.target.value })}
+                      placeholder="you@example.com"
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold mb-1.5">{lang === 'vi' ? 'Kênh liên hệ ưu tiên' : 'Preferred Contact'}</label>
+                  <div className="flex flex-wrap gap-2">
+                    {['Zalo', 'Instagram', 'Messenger', 'Email'].map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setBookingForm({ ...bookingForm, contactMethod: m })}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                          bookingForm.contactMethod === m ? 'bg-[#A87654] text-white border-[#A87654]' : 'border-[#A87654]/25'
+                        }`}
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
                 {isLoveService && (
                   <div className="p-4 rounded-2xl bg-[#D8A3A6]/15 border border-[#D8A3A6]/35 space-y-3">
                     <p className="text-xs font-bold text-[#A87654]">
-                      {lang === 'vi' ? 'Thông tin người thứ 2 (Tình cảm)' : 'Person 2 Details'}
+                      {lang === 'vi' ? '♥ Thông tin người thứ 2 (Tình cảm)' : '♥ Person 2 Details'}
                     </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <input
+                        type="text"
+                        value={bookingForm.person2Name}
+                        onChange={(e) => setBookingForm({ ...bookingForm, person2Name: e.target.value })}
+                        placeholder={lang === 'vi' ? 'Tên / biệt danh' : 'Person 2 name'}
+                        className={`px-3.5 py-2.5 rounded-xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                      />
+                      <input
+                        type="date"
+                        value={bookingForm.person2Dob}
+                        onChange={(e) => setBookingForm({ ...bookingForm, person2Dob: e.target.value })}
+                        className={`px-3.5 py-2.5 rounded-xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                      />
+                      <select
+                        value={bookingForm.person2Status}
+                        onChange={(e) => setBookingForm({ ...bookingForm, person2Status: e.target.value })}
+                        className={`px-3.5 py-2.5 rounded-xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                      >
+                        <option value="Crush">Crush</option>
+                        <option value="Ex-partner">Ex-partner (NYC)</option>
+                        <option value="Current partner">Current partner</option>
+                        <option value="Talking stage">Talking stage</option>
+                        <option value="Spouse">Spouse</option>
+                        <option value="Complicated relationship">Complicated / Mập mờ</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
+
+                {selectedService.group === 'time' && (
+                  <div>
+                    <label className="block text-xs font-bold mb-1">
+                      {lang === 'vi'
+                        ? `Khung giờ hẹn mong muốn (${selectedService.durationMinutes} phút) *`
+                        : `Preferred Time (${selectedService.durationMinutes} mins) *`}
+                    </label>
                     <input
                       type="text"
-                      value={bookingForm.person2Name}
-                      onChange={(e) => setBookingForm({ ...bookingForm, person2Name: e.target.value })}
-                      placeholder={lang === 'vi' ? 'Tên / biệt danh của người ấy' : 'Person 2 name'}
-                      className={`w-full px-3.5 py-2.5 rounded-xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                      required
+                      value={bookingForm.preferredTime}
+                      onChange={(e) => setBookingForm({ ...bookingForm, preferredTime: e.target.value })}
+                      placeholder={lang === 'vi' ? 'Ví dụ: 20:30 tối nay hoặc 14:00 chiều mai' : 'E.g., Tonight 8:30 PM'}
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
                     />
                   </div>
                 )}
 
                 {bookingForm.questions.map((q, idx) => (
-                  <input
-                    key={idx}
-                    type="text"
-                    required
-                    value={q}
-                    onChange={(e) => {
-                      const next = [...bookingForm.questions];
-                      next[idx] = e.target.value;
-                      setBookingForm({ ...bookingForm, questions: next });
-                    }}
-                    placeholder={lang === 'vi' ? `Câu hỏi ${idx + 1} *` : `Question ${idx + 1} *`}
-                    className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
-                  />
+                  <div key={idx}>
+                    <label className="block text-xs font-bold mb-1">
+                      {selectedService.group === 'individual'
+                        ? lang === 'vi' ? `Câu hỏi ${idx + 1} *` : `Question ${idx + 1} *`
+                        : lang === 'vi' ? 'Câu hỏi & bối cảnh câu chuyện *' : 'Questions & Story Context *'}
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={q}
+                      onChange={(e) => {
+                        const next = [...bookingForm.questions];
+                        next[idx] = e.target.value;
+                        setBookingForm({ ...bookingForm, questions: next });
+                      }}
+                      placeholder={lang === 'vi' ? 'Chia sẻ điều bạn đang băn khoăn...' : 'Share what you seek clarity on...'}
+                      className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                  </div>
                 ))}
 
-                <button type="submit" className="w-full py-3.5 rounded-full bg-[#A87654] text-white font-bold text-sm cursor-pointer">
+                <div>
+                  <label className="block text-xs font-bold mb-1">{lang === 'vi' ? 'Ghi chú thêm (tùy chọn)' : 'Additional Notes'}</label>
+                  <input
+                    type="text"
+                    value={bookingForm.additionalInfo}
+                    onChange={(e) => setBookingForm({ ...bookingForm, additionalInfo: e.target.value })}
+                    placeholder={lang === 'vi' ? 'Ví dụ: Mình muốn nhận kết quả qua Zalo...' : 'Optional notes...'}
+                    className={`w-full px-4 py-3 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                  />
+                </div>
+
+                <button type="submit" className="w-full py-4 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer shadow-lg transition-all">
                   {lang === 'vi'
                     ? `Tạo đơn & Thanh toán VietQR (${selectedService.price.toLocaleString('vi-VN')} VND)`
                     : `Create Order & Pay VietQR (${selectedService.price.toLocaleString('vi-VN')} VND)`}
@@ -1450,37 +2047,83 @@
 
           {/* PAYMENT */}
           {activePage === 'payment' && activeOrder && (
-            <section className="max-w-4xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className={`rounded-3xl p-6 border space-y-4 ${cardClass}`}>
-                <div className="bg-white p-3 rounded-2xl max-w-[240px] mx-auto">
-                  <img
-                    src={qrImgSrc}
-                    onError={() => setQrImgSrc(getVietQRUrl(activeOrder))}
-                    alt="Vietcombank VietQR"
-                    className="w-full h-auto rounded-xl"
-                  />
-                </div>
-                <p className="text-xs font-bold">VIETCOMBANK • STK: {BANK_INFO.accountNumber}</p>
-                <p className="text-xs font-bold">{BANK_INFO.accountHolder}</p>
-                <p className="text-base font-extrabold text-[#A87654] tabular-nums">
-                  {activeOrder.amount.toLocaleString('vi-VN')} VND
-                </p>
-                <p className="text-xs font-bold">
-                  {lang === 'vi' ? 'Nội dung CK:' : 'Transfer note:'} {activeOrder.transferDesc}
-                </p>
+            <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+              <div className="text-center">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A87654]">VIETCOMBANK • VIETQR / NAPAS 247</span>
+                <h1 className="font-display text-3xl sm:text-4xl font-bold mt-1">
+                  {lang === 'vi' ? `Thanh Toán Đơn Hàng #${activeOrder.id}` : `Pay Order #${activeOrder.id}`}
+                </h1>
               </div>
 
-              <div className={`rounded-3xl p-6 border space-y-4 ${cardClass}`}>
-                <h2 className="font-display text-2xl font-bold">
-                  {lang === 'vi' ? 'Tải Lên Hóa Đơn (Bill)' : 'Upload Receipt'}
-                </h2>
-                <input type="file" accept="image/*,.pdf" onChange={handleBillChange} className="block w-full text-xs" />
-                {receiptPreview && (
-                  <img src={receiptPreview} alt="Bill Preview" className="max-h-48 rounded-xl mx-auto" />
-                )}
-                <button type="button" onClick={handleSubmitBill} className="w-full py-3 rounded-full bg-[#A87654] text-white font-bold text-sm cursor-pointer">
-                  {lang === 'vi' ? 'Gửi hóa đơn xác nhận' : 'Submit Payment Receipt'}
-                </button>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className={`rounded-3xl p-6 border space-y-3.5 ${cardClass}`}>
+                  <div className="bg-white p-3.5 rounded-2xl max-w-[245px] mx-auto shadow-sm border border-[#A87654]/20">
+                    <img
+                      src={qrImgSrc}
+                      onError={() => setQrImgSrc(getVietQRUrl(activeOrder))}
+                      alt="Vietcombank VietQR"
+                      className="w-full h-auto rounded-xl"
+                    />
+                  </div>
+                  <div className="flex justify-center">
+                    <a
+                      href={qrImgSrc}
+                      download={`VietQR_${activeOrder.id}.jpg`}
+                      className="px-4 py-1.5 rounded-full border border-[#A87654]/35 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-[#A87654]/10"
+                    >
+                      <Icon name="download" className="w-3.5 h-3.5" />
+                      <span>{lang === 'vi' ? 'Tải mã QR' : 'Download QR'}</span>
+                    </a>
+                  </div>
+
+                  <div className="space-y-2 text-xs">
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#A87654]/10">
+                      <span><strong>VIETCOMBANK</strong> • STK: <strong className="tabular-nums">{BANK_INFO.accountNumber}</strong></span>
+                      <button type="button" onClick={() => handleCopy(BANK_INFO.accountNumber, 'STK')} className="px-2.5 py-1 rounded-full bg-[#A87654] text-white font-bold cursor-pointer">
+                        Copy
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#A87654]/10">
+                      <span>{BANK_INFO.accountHolder}</span>
+                      <button type="button" onClick={() => handleCopy(BANK_INFO.accountHolder, 'Chủ TK')} className="px-2.5 py-1 rounded-full bg-[#A87654] text-white font-bold cursor-pointer">
+                        Copy
+                      </button>
+                    </div>
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#D8A3A6]/25 font-bold">
+                      <span>{lang === 'vi' ? 'Số tiền:' : 'Amount:'} <span className="text-[#A87654] tabular-nums">{activeOrder.amount.toLocaleString('vi-VN')} VND</span></span>
+                    </div>
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#D8A3A6]/25 font-bold">
+                      <span>{lang === 'vi' ? 'Nội dung CK:' : 'Note:'} {activeOrder.transferDesc}</span>
+                      <button type="button" onClick={() => handleCopy(activeOrder.transferDesc, 'Nội dung CK')} className="px-2.5 py-1 rounded-full bg-[#2B211C] text-white font-bold cursor-pointer">
+                        Copy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={`rounded-3xl p-6 border space-y-4 ${cardClass}`}>
+                  <h2 className="font-display text-2xl font-bold">
+                    {lang === 'vi' ? 'Tải Lên Hóa Đơn (Bill)' : 'Upload Receipt'}
+                  </h2>
+                  <p className={`text-xs leading-relaxed ${mutedClass}`}>
+                    {lang === 'vi'
+                      ? 'Vui lòng chuyển khoản đúng số tiền & nội dung BRIANNA [MÃ ĐƠN], sau đó tải ảnh chụp bill bên dưới để hoàn tất.'
+                      : 'Transfer the exact amount with your order note, then upload your receipt screenshot below.'}
+                  </p>
+                  <label className="block border-2 border-dashed border-[#A87654]/40 rounded-2xl p-6 text-center cursor-pointer hover:border-[#A87654] transition-colors">
+                    <Icon name="upload" className="w-7 h-7 mx-auto text-[#A87654] mb-1.5" />
+                    <span className="text-xs font-bold block">
+                      {receiptFileName || (lang === 'vi' ? 'Nhấn để chọn ảnh bill (JPG, PNG, PDF)' : 'Select receipt file')}
+                    </span>
+                    <input type="file" accept="image/*,.pdf" onChange={handleBillChange} className="hidden" />
+                  </label>
+                  {receiptPreview && (
+                    <img src={receiptPreview} alt="Bill Preview" className="max-h-48 rounded-xl mx-auto border" />
+                  )}
+                  <button type="button" onClick={handleSubmitBill} className="w-full py-3.5 rounded-full bg-[#A87654] hover:bg-[#8E6142] text-white font-bold text-sm cursor-pointer shadow-md">
+                    {lang === 'vi' ? 'Tôi đã thanh toán & Gửi hóa đơn' : 'Submit Payment Receipt'}
+                  </button>
+                </div>
               </div>
             </section>
           )}
@@ -1494,190 +2137,316 @@
                     ? (lang === 'vi' ? 'Quản Trị Đơn Hàng (Admin)' : 'Admin Orders')
                     : (lang === 'vi' ? 'Đơn Hàng & Lịch Sử Trải Bài' : 'Orders & History')}
                 </h1>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <button type="button" onClick={() => setDashboardMode('customer')} className="px-4 py-2 rounded-full border border-[#A87654]/30 text-xs font-bold cursor-pointer">
                     {lang === 'vi' ? 'Khách hàng' : 'Customer'}
                   </button>
-                  <button type="button" onClick={() => setAdminModalOpen(true)} className="px-4 py-2 rounded-full bg-[#D8A3A6] text-[#23191E] text-xs font-bold cursor-pointer">
-                    {lang === 'vi' ? 'Đăng nhập Admin' : 'Admin Login'}
-                  </button>
+                  {isAdminUnlocked && (
+                    <>
+                      <button type="button" onClick={() => setDashboardMode('admin')} className="px-4 py-2 rounded-full bg-[#D8A3A6] text-[#23191E] text-xs font-bold cursor-pointer">
+                        {lang === 'vi' ? 'Bảng Admin' : 'Admin Panel'}
+                      </button>
+                      <button type="button" onClick={handleAdminLogout} className="px-4 py-2 rounded-full border border-rose-500/40 text-rose-500 text-xs font-bold cursor-pointer">
+                        {lang === 'vi' ? 'Khóa Admin' : 'Lock Admin'}
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
 
-              <div className="space-y-4">
-                {orders.map((o) => (
-                  <div key={o.id} className={`rounded-3xl p-6 border space-y-3 ${cardClass}`}>
-                    <div className="flex flex-wrap justify-between gap-2">
-                      <div>
-                        <span className="font-extrabold text-[#A87654]">#{o.id}</span> •{' '}
-                        <span className="text-xs font-bold">{ORDER_STATUS_META[o.status]?.[lang] || o.status}</span>
-                        <p className={`text-xs ${mutedClass}`}>{o.customerName} • {o.phone}</p>
-                      </div>
-                      <p className="font-extrabold text-[#A87654] tabular-nums">{o.amount.toLocaleString('vi-VN')} VND</p>
-                    </div>
-                    {o.questions.map((q, i) => (
-                      <p key={i} className="text-sm">• {q}</p>
-                    ))}
-                    {o.readingResult && (
-                      <div className="p-4 rounded-2xl bg-[#A87654]/10 text-sm space-y-1">
-                        <p className="font-bold text-xs text-[#A87654]">✦ {lang === 'vi' ? 'Lời giải từ Brianna Tarot' : 'Reading Result'}</p>
-                        <p>{lang === 'vi' ? o.readingResult.interpretationVi : o.readingResult.interpretationEn}</p>
-                      </div>
-                    )}
-                    {dashboardMode === 'admin' && isAdminUnlocked && o.status !== 'PAID' && o.status !== 'COMPLETED' && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setOrders((prev) => prev.map((item) => (item.id === o.id ? { ...item, status: 'PAID' } : item)));
-                          showToast(lang === 'vi' ? `Đã duyệt thanh toán đơn ${o.id}` : `Confirmed ${o.id}`);
-                        }}
-                        className="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold cursor-pointer"
-                      >
-                        {lang === 'vi' ? '✓ Xác nhận đã nhận tiền' : '✓ Confirm Paid'}
-                      </button>
-                    )}
+              {dashboardMode === 'admin' && isAdminUnlocked && (
+                <form onSubmit={handleUpdateOwnerSecret} className={`rounded-3xl p-5 border flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 ${cardClass}`}>
+                  <div>
+                    <p className="text-xs font-bold text-[#A87654]">
+                      {lang === 'vi' ? '🔒 Bảo mật chỉ dành cho chủ sở hữu (1 mình bạn)' : '🔒 Owner-Only Security'}
+                    </p>
+                    <p className={`text-[11px] ${mutedClass}`}>
+                      {lang === 'vi'
+                        ? 'Đổi mã khóa bí mật riêng của bạn (lưu cục bộ trên trình duyệt này).'
+                        : 'Set your personal secret owner key (saved privately on this device).'}
+                    </p>
                   </div>
-                ))}
+                  <div className="flex gap-2">
+                    <input
+                      type="password"
+                      value={newOwnerSecretInput}
+                      onChange={(e) => setNewOwnerSecretInput(e.target.value)}
+                      placeholder={lang === 'vi' ? 'Nhập mã bí mật mới...' : 'New secret key...'}
+                      className={`px-3.5 py-2 rounded-xl border text-xs ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    />
+                    <button type="submit" className="px-4 py-2 rounded-xl bg-[#A87654] text-white text-xs font-bold cursor-pointer">
+                      {lang === 'vi' ? 'Lưu mã mới' : 'Save Key'}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              <div className="space-y-4">
+                {orders.map((o) => {
+                  const st = ORDER_STATUS_META[o.status] || ORDER_STATUS_META.PENDING_PAYMENT;
+                  return (
+                    <div key={o.id} className={`rounded-3xl p-6 border space-y-3 ${cardClass}`}>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span className="font-extrabold text-[#A87654]">#{o.id}</span>{' '}
+                          <span className={`ml-2 px-3 py-0.5 rounded-full text-[11px] font-bold border ${st.color}`}>
+                            {lang === 'vi' ? st.vi : st.en}
+                          </span>
+                          <p className={`text-xs mt-1 ${mutedClass}`}>
+                            {o.customerName} • {o.phone} • {o.createdAt}
+                          </p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-sm">{lang === 'vi' ? o.serviceNameVi : o.serviceNameEn}</p>
+                          <p className="font-extrabold text-[#A87654] tabular-nums">{o.amount.toLocaleString('vi-VN')} VND</p>
+                        </div>
+                      </div>
+
+                      <div className="text-xs space-y-1">
+                        {o.questions.map((q, idx) => (
+                          <p key={idx}>• {q}</p>
+                        ))}
+                      </div>
+
+                      {o.readingResult && (
+                        <div className={`p-4 rounded-2xl border space-y-3 ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-[#F6F0E8] border-[#A87654]/25'}`}>
+                          <p className="text-xs font-bold text-[#A87654]">
+                            ✦ {lang === 'vi' ? 'Kết quả trải bài từ Brianna Tarot' : 'Delivered Tarot Reading'}
+                          </p>
+                          <div className="flex flex-wrap gap-3">
+                            {o.readingResult.cards.map((rc, i) => (
+                              <div key={i} className="w-24 aspect-[2/3.3]">
+                                <TarotCardFaceSVG card={FULL_TAROT_DECK[rc.cardId] || FULL_TAROT_DECK[0]} lang={lang} />
+                              </div>
+                            ))}
+                          </div>
+                          <p className="text-xs sm:text-sm leading-relaxed">
+                            {lang === 'vi' ? o.readingResult.interpretationVi : o.readingResult.interpretationEn}
+                          </p>
+                        </div>
+                      )}
+
+                      {o.status === 'PENDING_PAYMENT' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActivePaymentOrderId(o.id);
+                            navigateToPage('payment');
+                          }}
+                          className="px-4 py-2 rounded-full bg-[#A87654] text-white text-xs font-bold cursor-pointer"
+                        >
+                          {lang === 'vi' ? 'Thanh toán & Up Bill' : 'Pay & Upload Bill'}
+                        </button>
+                      )}
+
+                      {dashboardMode === 'admin' && isAdminUnlocked && (
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {o.receiptPreview && (
+                            <button
+                              type="button"
+                              onClick={() => setReceiptModalOrder(o)}
+                              className="px-4 py-2 rounded-full border border-[#A87654]/35 text-xs font-bold cursor-pointer"
+                            >
+                              {lang === 'vi' ? 'Xem Bill CK' : 'View Bill'}
+                            </button>
+                          )}
+                          {o.status !== 'PAID' && o.status !== 'COMPLETED' && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setOrders((prev) => prev.map((item) => (item.id === o.id ? { ...item, status: 'PAID' } : item)));
+                                showToast(lang === 'vi' ? `Đã duyệt thanh toán đơn ${o.id}` : `Confirmed ${o.id}`);
+                              }}
+                              className="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold cursor-pointer"
+                            >
+                              {lang === 'vi' ? '✓ Xác nhận đã nhận tiền' : '✓ Confirm Paid'}
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDeliverModalOrder(o);
+                              setDeliverTextVi(o.readingResult?.interpretationVi || '');
+                              setDeliverTextEn(o.readingResult?.interpretationEn || '');
+                            }}
+                            className="px-4 py-2 rounded-full bg-[#D8A3A6] text-[#23191E] text-xs font-bold cursor-pointer"
+                          >
+                            {lang === 'vi' ? '✦ Trả kết quả trải bài' : '✦ Deliver Reading'}
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </section>
           )}
 
           {/* FOOTER */}
-          <footer className={`mt-16 border-t py-8 px-4 sm:px-6 text-xs ${isDark ? 'bg-[#110E14] border-[#D8A3A6]/15' : 'bg-[#EFE6DC] border-[#A87654]/20'}`}>
+          <footer className={`relative z-10 mt-16 border-t py-10 px-4 sm:px-6 text-xs ${isDark ? 'bg-[#0F0C13] border-[#D8A3A6]/15' : 'bg-[#EFE6DC] border-[#A87654]/20'}`}>
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <BriannaButterflyAvatar size={38} darkBg={isDark} />
+                <BriannaButterflyAvatar size={42} darkBg={isDark} />
                 <div>
                   <p className="font-bold">© 2026 TAROT BRIANNA • Since 2021 (5+ Years Experience). All Rights Reserved.</p>
-                  <p className={mutedClass}>Hotline / Zalo: {HOTLINE_DISPLAY} • {customDomain}</p>
+                  <p className={mutedClass}>Hotline / Zalo: {HOTLINE_DISPLAY} • {DOMAIN_MAIN}</p>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <button type="button" onClick={() => setLinkHubOpen(true)} className="underline font-bold text-[#A87654] cursor-pointer">
-                  {lang === 'vi' ? 'Tên miền & Link riêng' : 'Custom Domain & Links'}
+                <button type="button" onClick={() => setLegalModal('privacy')} className="hover:underline cursor-pointer">
+                  {lang === 'vi' ? 'Bảo mật' : 'Privacy'}
                 </button>
-                <button type="button" onClick={() => setAdminModalOpen(true)} className="underline font-bold cursor-pointer">
-                  {lang === 'vi' ? 'Quyền truy cập Admin' : 'Admin Access'}
+                <button type="button" onClick={() => setLegalModal('terms')} className="hover:underline cursor-pointer">
+                  {lang === 'vi' ? 'Điều khoản' : 'Terms'}
+                </button>
+                <button
+                  type="button"
+                  onDoubleClick={() => setAdminModalOpen(true)}
+                  onClick={() => isAdminUnlocked && navigateToPage('dashboard')}
+                  title="Owner Portal"
+                  className="opacity-30 hover:opacity-70 transition-opacity cursor-pointer select-none"
+                >
+                  ✦
                 </button>
               </div>
             </div>
           </footer>
 
-          {/* CUSTOM DOMAIN & BIO LINK HUB MODAL */}
-          {linkHubOpen && (
-            <div onClick={() => setLinkHubOpen(false)} className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-              <div onClick={(e) => e.stopPropagation()} className={`max-w-lg w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
+          {/* CARD MODAL */}
+          {selectedCardModal && (
+            <div onClick={() => setSelectedCardModal(null)} className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+              <div onClick={(e) => e.stopPropagation()} className={`max-w-xl w-full rounded-3xl p-6 sm:p-7 border space-y-4 max-h-[90vh] overflow-y-auto ${cardClass}`}>
+                <div className="flex justify-between items-center">
+                  <div>
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#A87654]">
+                      {selectedCardModal.arcana} Arcana • {selectedCardModal.num}
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold">
+                      {lang === 'vi' ? selectedCardModal.vi : selectedCardModal.en}
+                    </h3>
+                  </div>
+                  <button type="button" onClick={() => setSelectedCardModal(null)} className="p-2 rounded-full border cursor-pointer">
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                  <div className="sm:col-span-4 w-36 mx-auto aspect-[2/3.3]">
+                    <TarotCardFaceSVG card={selectedCardModal} lang={lang} />
+                  </div>
+                  <div className="sm:col-span-8 space-y-2.5 text-xs sm:text-sm leading-relaxed">
+                    <p><strong className="text-emerald-600">{lang === 'vi' ? '✦ Xuôi:' : '✦ Upright:'}</strong> {lang === 'vi' ? selectedCardModal.upVi : selectedCardModal.upEn}</p>
+                    <p><strong className="text-rose-500">{lang === 'vi' ? '✦ Ngược:' : '✦ Reversed:'}</strong> {lang === 'vi' ? selectedCardModal.revVi : selectedCardModal.revEn}</p>
+                    <p><strong className="text-[#A87654]">{lang === 'vi' ? '♥ Tình cảm:' : '♥ Love:'}</strong> {lang === 'vi' ? selectedCardModal.loveVi : selectedCardModal.loveEn}</p>
+                    <p><strong className="text-[#A87654]">{lang === 'vi' ? '★ Công việc:' : '★ Career:'}</strong> {lang === 'vi' ? selectedCardModal.careerVi : selectedCardModal.careerEn}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* RECEIPT VIEWER MODAL */}
+          {receiptModalOrder && (
+            <div onClick={() => setReceiptModalOrder(null)} className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+              <div onClick={(e) => e.stopPropagation()} className={`max-w-md w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
+                <div className="flex justify-between items-center">
+                  <h3 className="font-display text-2xl font-bold">Bill #{receiptModalOrder.id}</h3>
+                  <button type="button" onClick={() => setReceiptModalOrder(null)} className="p-1.5 rounded-full border cursor-pointer">
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <img src={receiptModalOrder.receiptPreview} alt="Receipt" className="max-h-80 mx-auto rounded-2xl border" />
+              </div>
+            </div>
+          )}
+
+          {/* ADMIN DELIVER READING MODAL */}
+          {deliverModalOrder && (
+            <div onClick={() => setDeliverModalOrder(null)} className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+              <form onClick={(e) => e.stopPropagation()} onSubmit={handleDeliverReading} className={`max-w-lg w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
                 <div className="flex justify-between items-center">
                   <h3 className="font-display text-2xl font-bold">
-                    {lang === 'vi' ? 'Đường Link & Tên Miền Riêng' : 'Custom Domain & Direct Links'}
+                    {lang === 'vi' ? `Trả Kết Quả #${deliverModalOrder.id}` : `Deliver #${deliverModalOrder.id}`}
                   </h3>
-                  <button type="button" onClick={() => setLinkHubOpen(false)} className="p-1.5 rounded-full border cursor-pointer">
+                  <button type="button" onClick={() => setDeliverModalOrder(null)} className="p-1.5 rounded-full border cursor-pointer">
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  {deliverCardIds.map((cid, idx) => (
+                    <select
+                      key={idx}
+                      value={cid}
+                      onChange={(e) => {
+                        const next = [...deliverCardIds];
+                        next[idx] = Number(e.target.value);
+                        setDeliverCardIds(next);
+                      }}
+                      className={`px-2 py-2 rounded-xl border text-xs ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                    >
+                      {FULL_TAROT_DECK.map((c) => (
+                        <option key={c.id} value={c.id}>{c.vi}</option>
+                      ))}
+                    </select>
+                  ))}
+                </div>
+                <textarea
+                  rows={4}
+                  value={deliverTextVi}
+                  onChange={(e) => setDeliverTextVi(e.target.value)}
+                  placeholder="Nhập lời luận giải chi tiết gửi khách..."
+                  className={`w-full px-3.5 py-2.5 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
+                />
+                <button type="submit" className="w-full py-3 rounded-full bg-[#A87654] text-white font-bold text-sm cursor-pointer">
+                  {lang === 'vi' ? 'Gửi kết quả & Hoàn tất đơn' : 'Send & Complete'}
+                </button>
+              </form>
+            </div>
+          )}
+
+          {/* LEGAL MODAL */}
+          {legalModal && (
+            <div onClick={() => setLegalModal(null)} className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+              <div onClick={(e) => e.stopPropagation()} className={`max-w-md w-full rounded-3xl p-6 border space-y-3 ${cardClass}`}>
+                <div className="flex justify-between items-center">
+                  <h3 className="font-display text-2xl font-bold">
+                    {legalModal === 'privacy' ? 'Chính Sách Bảo Mật' : 'Điều Khoản Dịch Vụ'}
+                  </h3>
+                  <button type="button" onClick={() => setLegalModal(null)} className="p-1.5 rounded-full border cursor-pointer">
+                    <Icon name="x" className="w-4 h-4" />
+                  </button>
+                </div>
+                <p className="text-xs leading-relaxed">
+                  Mọi thông tin cá nhân, câu hỏi và trải bài tại TAROT BRIANNA được bảo mật tuyệt đối 1:1. Hỗ trợ đổi lịch trước giờ hẹn ít nhất 2 giờ hoặc hoàn tiền 100% nếu Reader không thể thực hiện phiên trải bài như cam kết.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* ADMIN MODAL (OWNER-ONLY PRIVATE ACCESS) */}
+          {adminModalOpen && (
+            <div onClick={() => setAdminModalOpen(false)} className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+              <form onClick={(e) => e.stopPropagation()} onSubmit={handleAdminLogin} className={`max-w-sm w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-display text-2xl font-bold">{lang === 'vi' ? 'Xác Thực Chủ Sở Hữu' : 'Owner Verification'}</h3>
+                  <button type="button" onClick={() => setAdminModalOpen(false)} className="p-1.5 rounded-full border cursor-pointer">
                     <Icon name="x" className="w-4 h-4" />
                   </button>
                 </div>
                 <p className={`text-xs ${mutedClass}`}>
                   {lang === 'vi'
-                    ? 'Tùy chỉnh tên miền riêng của bạn và sao chép nhanh link gắn Bio TikTok, Instagram, Zalo hoặc mở trực tiếp từng trang:'
-                    : 'Customize your domain and copy or jump to direct links for TikTok, Instagram, Zalo, or Admin:'}
-                </p>
-                <div>
-                  <label className="block text-xs font-bold mb-1">
-                    {lang === 'vi' ? 'Tên miền riêng (Custom Domain)' : 'Custom Domain'}
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={customDomain}
-                      onChange={(e) => setCustomDomain(e.target.value.trim() || DOMAIN_MAIN)}
-                      className={`flex-1 px-3.5 py-2 rounded-xl border text-xs font-semibold ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setCustomDomain(DOMAIN_ALT)}
-                      className="px-3 py-2 rounded-xl border border-[#A87654]/30 text-xs font-bold cursor-pointer"
-                    >
-                      .vn
-                    </button>
-                  </div>
-                </div>
-                <div className="space-y-2 max-h-64 overflow-y-auto">
-                  {BIO_LINKS.map((item) => {
-                    const fullUrl = `https://${customDomain}/${item.hash}`;
-                    return (
-                      <div key={item.labelVi} className="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-[#A87654]/20">
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold truncate">{lang === 'vi' ? item.labelVi : item.labelEn}</p>
-                          <p className={`text-[11px] truncate ${mutedClass}`}>{fullUrl}</p>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (navigator.clipboard) navigator.clipboard.writeText(fullUrl);
-                              showToast(lang === 'vi' ? `Đã copy: ${fullUrl}` : `Copied: ${fullUrl}`);
-                            }}
-                            className="px-2.5 py-1.5 rounded-full border border-[#A87654]/30 text-[11px] font-bold cursor-pointer"
-                          >
-                            Copy
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setLinkHubOpen(false);
-                              if (item.isAdmin) setAdminModalOpen(true);
-                              else navigateToPage(item.path);
-                            }}
-                            className="px-3 py-1.5 rounded-full bg-[#A87654] text-white text-[11px] font-bold cursor-pointer"
-                          >
-                            {lang === 'vi' ? 'Mở' : 'Open'}
-                          </button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* CARD MODAL */}
-          {selectedCardModal && (
-            <div onClick={() => setSelectedCardModal(null)} className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-              <div onClick={(e) => e.stopPropagation()} className={`max-w-lg w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
-                <div className="flex justify-between items-center">
-                  <h3 className="font-display text-2xl font-bold">
-                    {lang === 'vi' ? selectedCardModal.vi : selectedCardModal.en}
-                  </h3>
-                  <button type="button" onClick={() => setSelectedCardModal(null)} className="p-1.5 rounded-full border cursor-pointer">
-                    <Icon name="x" className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="w-36 mx-auto aspect-[2/3.3]">
-                  <TarotCardFaceSVG card={selectedCardModal} lang={lang} />
-                </div>
-                <p className="text-sm">{lang === 'vi' ? selectedCardModal.upVi : selectedCardModal.upEn}</p>
-                <p className="text-xs italic">{lang === 'vi' ? selectedCardModal.revVi : selectedCardModal.revEn}</p>
-              </div>
-            </div>
-          )}
-
-          {/* ADMIN MODAL */}
-          {adminModalOpen && (
-            <div onClick={() => setAdminModalOpen(false)} className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-              <form onClick={(e) => e.stopPropagation()} onSubmit={handleAdminLogin} className={`max-w-sm w-full rounded-3xl p-6 border space-y-4 ${cardClass}`}>
-                <h3 className="font-display text-2xl font-bold">{lang === 'vi' ? 'Đăng Nhập Admin' : 'Admin Login'}</h3>
-                <p className={`text-xs ${mutedClass}`}>
-                  {lang === 'vi' ? 'Nhập BRIANNA2026 hoặc 0375828109' : 'Enter BRIANNA2026 or 0375828109'}
+                    ? 'Khu vực quản trị riêng tư chỉ dành cho chủ sở hữu TAROT BRIANNA.'
+                    : 'Private management area restricted exclusively to the owner of TAROT BRIANNA.'}
                 </p>
                 <input
                   type="password"
                   value={adminPassInput}
                   onChange={(e) => setAdminPassInput(e.target.value)}
-                  placeholder="BRIANNA2026"
+                  placeholder="••••••••••••"
+                  autoComplete="current-password"
                   className={`w-full px-4 py-2.5 rounded-2xl border text-sm ${isDark ? 'bg-[#141118] border-[#D8A3A6]/25' : 'bg-white border-[#A87654]/25'}`}
                 />
                 <button type="submit" className="w-full py-2.5 rounded-full bg-[#A87654] text-white font-bold text-sm cursor-pointer">
-                  {lang === 'vi' ? 'Mở khóa Admin' : 'Unlock'}
+                  {lang === 'vi' ? 'Xác nhận truy cập' : 'Verify Owner'}
                 </button>
               </form>
             </div>
